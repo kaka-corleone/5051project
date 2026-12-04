@@ -1,0 +1,158 @@
+{
+  "seed": 20261201,
+  "selection": "uniform sample without replacement from available long videos; no answer-based selection",
+  "total_download_bytes": 2254079089,
+  "total_video_bytes": 2262629553,
+  "videos": [
+    {
+      "videoID": "CoPfYGgzCkM",
+      "video_id": "661",
+      "domain": "Knowledge",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_06.zip",
+        "filename": "data/CoPfYGgzCkM.mp4",
+        "size": 110160150,
+        "compressed_size": 109510304,
+        "offset": 422508825,
+        "crc": 36904624,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "P6Q7bQTnrjk",
+      "video_id": "670",
+      "domain": "Knowledge",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_13.zip",
+        "filename": "data/P6Q7bQTnrjk.mp4",
+        "size": 190547118,
+        "compressed_size": 189289293,
+        "offset": 780170148,
+        "crc": 2112579079,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "E83XxGvEPtI",
+      "video_id": "854",
+      "domain": "Life Record",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_06.zip",
+        "filename": "data/E83XxGvEPtI.mp4",
+        "size": 177516832,
+        "compressed_size": 176810936,
+        "offset": 2367799101,
+        "crc": 678835793,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "LqaSTy0swNE",
+      "video_id": "767",
+      "domain": "Sports Competition",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_11.zip",
+        "filename": "data/LqaSTy0swNE.mp4",
+        "size": 120023461,
+        "compressed_size": 119359296,
+        "offset": 2961365074,
+        "crc": 1965024044,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "HP_J8x9lsUg",
+      "video_id": "703",
+      "domain": "Film & Television",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_09.zip",
+        "filename": "data/HP_J8x9lsUg.mp4",
+        "size": 160662594,
+        "compressed_size": 159760745,
+        "offset": 1200237427,
+        "crc": 894249426,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "EuBhksmj0sQ",
+      "video_id": "817",
+      "domain": "Artistic Performance",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_07.zip",
+        "filename": "data/EuBhksmj0sQ.mp4",
+        "size": 528668261,
+        "compressed_size": 528301678,
+        "offset": 1379089343,
+        "crc": 2652473939,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "5WIdIs3A9Ok",
+      "video_id": "877",
+      "domain": "Life Record",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_03.zip",
+        "filename": "data/5WIdIs3A9Ok.mp4",
+        "size": 345124687,
+        "compressed_size": 344108078,
+        "offset": 1042844309,
+        "crc": 3643334875,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "7MFKy7DJsCY",
+      "video_id": "660",
+      "domain": "Knowledge",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_03.zip",
+        "filename": "data/7MFKy7DJsCY.mp4",
+        "size": 263629005,
+        "compressed_size": 262587575,
+        "offset": 3489048980,
+        "crc": 2397450785,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "LCfBYE97rFk",
+      "video_id": "615",
+      "domain": "Knowledge",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_11.zip",
+        "filename": "data/LCfBYE97rFk.mp4",
+        "size": 187502814,
+        "compressed_size": 186221983,
+        "offset": 1677839862,
+        "crc": 1890297941,
+        "method": 8
+      }
+    },
+    {
+      "videoID": "Cb91B0wZYLE",
+      "video_id": "800",
+      "domain": "Artistic Performance",
+      "duration": "long",
+      "member": {
+        "archive": "videos_chunked_05.zip",
+        "filename": "data/Cb91B0wZYLE.mp4",
+        "size": 178794631,
+        "compressed_size": 178129201,
+        "offset": 4815539001,
+        "crc": 1390789219,
+        "method": 8
+      }
+    }
+  ]
+}

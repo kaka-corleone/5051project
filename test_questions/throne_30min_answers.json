@@ -1,0 +1,190 @@
+{
+  "Q01": {
+    "answer": "A",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      315
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Supporting himself on his hands and knees"
+  },
+  "Q02": {
+    "answer": "B",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      435
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Five"
+  },
+  "Q03": {
+    "answer": "C",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      555
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "On horseback"
+  },
+  "Q04": {
+    "answer": "D",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      735
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "A thatched-roof hut or enclosure"
+  },
+  "Q05": {
+    "answer": "A",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      795
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "A spinning wheel"
+  },
+  "Q06": {
+    "answer": "B",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      1095
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Long and light-colored"
+  },
+  "Q07": {
+    "answer": "C",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      1215
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Dense fog"
+  },
+  "Q08": {
+    "answer": "D",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      1395
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Two"
+  },
+  "Q09": {
+    "answer": "A",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      1515
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Torches"
+  },
+  "Q10": {
+    "answer": "B",
+    "category": "local",
+    "evidence_timestamps_seconds": [
+      1695
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Seated on the floor inside a traditional room"
+  },
+  "Q11": {
+    "answer": "C",
+    "category": "visual_detail",
+    "evidence_timestamps_seconds": [
+      795
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "On the viewer's right"
+  },
+  "Q12": {
+    "answer": "D",
+    "category": "visual_detail",
+    "evidence_timestamps_seconds": [
+      1695
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "To the viewer's right of the man"
+  },
+  "Q13": {
+    "answer": "A",
+    "category": "visual_detail",
+    "evidence_timestamps_seconds": [
+      1755
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Away from the camera, toward the open courtyard"
+  },
+  "Q14": {
+    "answer": "B",
+    "category": "temporal",
+    "evidence_timestamps_seconds": [
+      435,
+      555
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "The seated row occurs earlier"
+  },
+  "Q15": {
+    "answer": "C",
+    "category": "temporal",
+    "evidence_timestamps_seconds": [
+      735,
+      795,
+      1215
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Thatched enclosure, long-haired person with wheel, horsemen in fog"
+  },
+  "Q16": {
+    "answer": "D",
+    "category": "temporal",
+    "evidence_timestamps_seconds": [
+      1395,
+      1515
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "The torch-lit courtyard gathering"
+  },
+  "Q17": {
+    "answer": "A",
+    "category": "temporal",
+    "evidence_timestamps_seconds": [
+      1695,
+      1755
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "He changes from sitting on the floor to standing at the opening"
+  },
+  "Q18": {
+    "answer": "B",
+    "category": "cross_event",
+    "evidence_timestamps_seconds": [
+      555,
+      1215
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Horses"
+  },
+  "Q19": {
+    "answer": "C",
+    "category": "cross_event",
+    "evidence_timestamps_seconds": [
+      795,
+      1695
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "A long-haired person sits beside a wheel; later a man and woman sit in a room"
+  },
+  "Q20": {
+    "answer": "D",
+    "category": "cross_event",
+    "evidence_timestamps_seconds": [
+      315,
+      1515
+    ],
+    "reference_method": "human visual inspection of timestamped frames; no generated caption used as ground truth",
+    "reference_text": "Tall banners or standards"
+  }
+}

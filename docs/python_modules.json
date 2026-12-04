@@ -1,0 +1,915 @@
+{
+  "created_at_unix": 1796373322.089926,
+  "canonical_files_unchanged": false,
+  "navigation_type": "real source files; project-relative import and source-path registry",
+  "archived_count": 26,
+  "archive_manifest": "archive/code_backups/20261204_083521/manifest.json",
+  "categories": {
+    "offline": [
+      "cfd_split_pipeline.py",
+      "cfd_caption_clips.py",
+      "cfd_caption_events.py",
+      "cfd_offline_pipeline.py",
+      "cfd_ktv_offline.py"
+    ],
+    "online": [
+      "cfd_pipeline.py",
+      "cfd_json_output.py",
+      "cfd_time_normalization.py",
+      "cfd_original_answer_ktv_five.py",
+      "cfd_paper_router_test.py"
+    ],
+    "monitoring": [
+      "cfd_run_monitor.py",
+      "cfd_token_accounting.py",
+      "cfd_batch_status.py"
+    ],
+    "evaluation": [
+      "cfd_memory_qa_compare.py",
+      "cfd_mcq_test.py",
+      "cfd_mcq_visual.py",
+      "cfd_videomme_single.py",
+      "cfd_long_video_test.py",
+      "compare_throne_runs.py"
+    ],
+    "experiments/caption": [
+      "cfd_penalty_experiment.py",
+      "cfd_presence_penalty_experiment.py",
+      "cfd_prompt_penalty_experiment.py",
+      "cfd_prompt_repetition_experiment.py",
+      "cfd_caption_fallback_ab.py",
+      "cfd_cloud_caption_guard.py",
+      "cfd_cloud_guard_retest.py",
+      "cfd_ktv_sampling_experiment.py",
+      "cfd_repair_event_structure.py"
+    ],
+    "experiments/qa": [
+      "cfd_evidence_scope.py",
+      "cfd_semantic_option_retest.py",
+      "cfd_paper_prompts_ktv_five.py",
+      "cfd_uniform_card_test.py",
+      "cfd_localization_retest.py",
+      "cfd_cloud_frame_first.py",
+      "cfd_consistency_visual_retry.py",
+      "cfd_online_description_answer.py",
+      "cfd_timestamp_perception.py"
+    ],
+    "experiments/time": [
+      "cfd_time_notes_ab.py",
+      "cfd_istanbul_time_ab.py"
+    ],
+    "experiments/sequence": [
+      "cfd_sequence_tool.py",
+      "cfd_sequence_adapter.py",
+      "cfd_sequence_demo.py"
+    ],
+    "experiments/batch": [
+      "cfd_batch_ktv.py",
+      "cfd_next_video.py",
+      "cfd_monitored_retest.py",
+      "cfd_memory_first_online.py",
+      "start_throne_deepseek.py"
+    ],
+    "checks": [
+      "test_cfd_answer_contract.py",
+      "test_cfd_cloud_caption_guard.py",
+      "test_cfd_cloud_frame_first.py",
+      "test_cfd_consistency_visual_retry.py",
+      "test_cfd_evidence_scope.py",
+      "test_cfd_json_output.py",
+      "test_cfd_ktv_offline.py",
+      "test_cfd_long_video_test.py",
+      "test_cfd_mcq_test.py",
+      "test_cfd_mcq_visual.py",
+      "test_cfd_offline_pipeline.py",
+      "test_cfd_pipeline.py",
+      "test_cfd_router_contract.py",
+      "test_cfd_run_monitor.py",
+      "test_cfd_sequence_adapter.py",
+      "test_cfd_sequence_tool.py",
+      "test_cfd_split_pipeline.py",
+      "test_cfd_time_normalization.py",
+      "test_cfd_token_accounting.py",
+      "test_start_throne_deepseek.py"
+    ]
+  },
+  "files": [
+    {
+      "name": "cfd_split_pipeline.py",
+      "category": "offline",
+      "navigation": "modules/offline/cfd_split_pipeline.py",
+      "description": "TransNetV2 shot/event/clip indexing. No captioning or external API calls.",
+      "direct_project_imports": [],
+      "implementation": "modules/offline/cfd_split_pipeline.py",
+      "sha256": "3b54895072a1d2068bfebe2599b491cba337c9c67e50ef11fd6c4ffa20cce200"
+    },
+    {
+      "name": "cfd_caption_clips.py",
+      "category": "offline",
+      "navigation": "modules/offline/cfd_caption_clips.py",
+      "description": "Generate resumable Clip Memory using only the local captioning service.",
+      "direct_project_imports": [],
+      "implementation": "modules/offline/cfd_caption_clips.py",
+      "sha256": "2cd21951bab81ef48a32f517ecef5fc83cd9497e6441c9cbdd0b0ce0d11687cb"
+    },
+    {
+      "name": "cfd_caption_events.py",
+      "category": "offline",
+      "navigation": "modules/offline/cfd_caption_events.py",
+      "description": "Coarse Event Memory generation, using the saved original event prompt.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_split_pipeline.py"
+      ],
+      "implementation": "modules/offline/cfd_caption_events.py",
+      "sha256": "16bd81e105154bd38ff4c12e630bb07480c33f745f82e721794f0dcb39a91abe"
+    },
+    {
+      "name": "cfd_offline_pipeline.py",
+      "category": "offline",
+      "navigation": "modules/offline/cfd_offline_pipeline.py",
+      "description": "One-command offline indexing: segmentation -> clips -> events.\nAll model requests go to the local 8B service; this entry point never calls DeepSeek.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_caption_events.py"
+      ],
+      "implementation": "modules/offline/cfd_offline_pipeline.py",
+      "sha256": "1e12011a148d62f14791bf20c563cf2e9c4940713c260e605b326ac9e136319f"
+    },
+    {
+      "name": "cfd_ktv_offline.py",
+      "category": "offline",
+      "navigation": "modules/offline/cfd_ktv_offline.py",
+      "description": "Full offline CFD indexing with KTV frame selection; no cloud calls or QA.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_offline_pipeline.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_split_pipeline.py"
+      ],
+      "implementation": "modules/offline/cfd_ktv_offline.py",
+      "sha256": "3cd1e3dc9f4ca15186c74ab4b2e72e551c65beec4b4d6f2d268de36e19e8a596"
+    },
+    {
+      "name": "cfd_pipeline.py",
+      "category": "online",
+      "navigation": "modules/online/cfd_pipeline.py",
+      "description": "CFD query loop. Importing this module never calls an API.",
+      "direct_project_imports": [
+        "cfd_json_output.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/online/cfd_pipeline.py",
+      "sha256": "0dfedf122213083e30f086e1d314a8983153205d538c2cf95290e6c21c0fd066"
+    },
+    {
+      "name": "cfd_json_output.py",
+      "category": "online",
+      "navigation": "modules/online/cfd_json_output.py",
+      "description": "API JSON mode with one bounded retry, without changing question content or choosing answers.\nOfficial reference: https://api-docs.deepseek.com/guides/json_mode/",
+      "direct_project_imports": [],
+      "implementation": "modules/online/cfd_json_output.py",
+      "sha256": "fcfdc8692888eb3ba279d57d6860feb94ae790dfc44a69f431dc622bbfb1fbab"
+    },
+    {
+      "name": "cfd_time_normalization.py",
+      "category": "online",
+      "navigation": "modules/online/cfd_time_normalization.py",
+      "description": "Deterministic time conversion notes. Does not constrain retrieval or modify answers.",
+      "direct_project_imports": [],
+      "implementation": "modules/online/cfd_time_normalization.py",
+      "sha256": "d53d3cdd6c4370025163e4dc663d17403f5a16fb27cb8b0c516cc5029b3cfecc"
+    },
+    {
+      "name": "cfd_original_answer_ktv_five.py",
+      "category": "online",
+      "navigation": "modules/online/cfd_original_answer_ktv_five.py",
+      "description": "Paper answer-prompt control on five fixed KTV memories; no semantic/scope additions.",
+      "direct_project_imports": [
+        "cfd_json_output.py",
+        "cfd_memory_qa_compare.py",
+        "cfd_paper_router_test.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/online/cfd_original_answer_ktv_five.py",
+      "sha256": "5fec8eff92cc0b75ced368a25f4d58b2fa982739fe7ceb18b902c1d1d03d32e0"
+    },
+    {
+      "name": "cfd_paper_router_test.py",
+      "category": "online",
+      "navigation": "modules/online/cfd_paper_router_test.py",
+      "description": "Original paper router control on existing KTV and uniform card memories.",
+      "direct_project_imports": [
+        "cfd_evidence_scope.py",
+        "cfd_json_output.py",
+        "cfd_memory_qa_compare.py",
+        "cfd_pipeline.py",
+        "cfd_semantic_option_retest.py"
+      ],
+      "implementation": "modules/online/cfd_paper_router_test.py",
+      "sha256": "070ee976a03c2ddbad40bd6604bc7297f082d3e44b0e9b9a43c732a75815e966"
+    },
+    {
+      "name": "cfd_run_monitor.py",
+      "category": "monitoring",
+      "navigation": "modules/monitoring/cfd_run_monitor.py",
+      "description": "Wall-time spans plus sampled whole-device GPU metrics; no model requests.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py"
+      ],
+      "implementation": "modules/monitoring/cfd_run_monitor.py",
+      "sha256": "8298e92d3757687b7f33b764852f194516f36e5318ceef0cb9a47dd2aa3eee41"
+    },
+    {
+      "name": "cfd_token_accounting.py",
+      "category": "monitoring",
+      "navigation": "modules/monitoring/cfd_token_accounting.py",
+      "description": "Aggregate API-reported usage, counting each returned attempt exactly once.",
+      "direct_project_imports": [],
+      "implementation": "modules/monitoring/cfd_token_accounting.py",
+      "sha256": "8133736356846280f265697f2043db047920dfc63da67c8989e9f8989ba263cb"
+    },
+    {
+      "name": "cfd_batch_status.py",
+      "category": "monitoring",
+      "navigation": "modules/monitoring/cfd_batch_status.py",
+      "description": "Read-only live progress for cfd_batch_ktv; does not alter frozen run settings.",
+      "direct_project_imports": [],
+      "implementation": "modules/monitoring/cfd_batch_status.py",
+      "sha256": "bb02abc253644afa5a070b35e019366e8757315e1432256900c7f2845c6982f1"
+    },
+    {
+      "name": "cfd_memory_qa_compare.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/cfd_memory_qa_compare.py",
+      "description": "Same official questions, same QA pipeline; compare uniform and KTV complete memories.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_evidence_scope.py",
+        "cfd_json_output.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_token_accounting.py"
+      ],
+      "implementation": "modules/evaluation/cfd_memory_qa_compare.py",
+      "sha256": "a3a925368b5812b6e43e22d05f89e32ffc695f4a3a1e7fe382fe69e1bd06f332"
+    },
+    {
+      "name": "cfd_mcq_test.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/cfd_mcq_test.py",
+      "description": "Multiple-choice tests of cached text indexes using the paper's answer prompt.\nImport and initialization do not call a model; reference answers are only read by score_run().",
+      "direct_project_imports": [
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/evaluation/cfd_mcq_test.py",
+      "sha256": "38b6c4d999a82e764b88604dccba26cb9dae06708075a6bbc906c7018cac207a"
+    },
+    {
+      "name": "cfd_mcq_visual.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/cfd_mcq_visual.py",
+      "description": "One visual-verification round for uncertain multiple-choice index answers.",
+      "direct_project_imports": [
+        "cfd_mcq_test.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/evaluation/cfd_mcq_visual.py",
+      "sha256": "9f7b39dddc5ced7b32791a7e402edf6b6be1c0acbd4e632248e619753b44af9c"
+    },
+    {
+      "name": "cfd_videomme_single.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/cfd_videomme_single.py",
+      "description": "Single Video-MME pilot. Offline uses local 8B; online uses private in-memory API key.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_offline_pipeline.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_token_accounting.py"
+      ],
+      "implementation": "modules/evaluation/cfd_videomme_single.py",
+      "sha256": "c7cf0aebfaca4bb77b6e3b2898477a6c6993a3f685e1e39469407aa24a35336b"
+    },
+    {
+      "name": "cfd_long_video_test.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/cfd_long_video_test.py",
+      "description": "Long-video CFD diagnostic suite. References are read only after predictions are saved.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/evaluation/cfd_long_video_test.py",
+      "sha256": "7f080bc38f3add015ea5106c9e5853fb10ab576261ecbca5b688c6eafdcfbf91"
+    },
+    {
+      "name": "compare_throne_runs.py",
+      "category": "evaluation",
+      "navigation": "modules/evaluation/compare_throne_runs.py",
+      "description": "Compare saved predictions; never issues a model request or alters baseline scores.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/evaluation/compare_throne_runs.py",
+      "sha256": "f4ed0b0736543e3fca0ce71e38d950fcb7e5dd1a5a09bc7957d3573f8b8d9921"
+    },
+    {
+      "name": "cfd_penalty_experiment.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_penalty_experiment.py",
+      "description": "Matched local captioning experiment; production memory remains untouched.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_penalty_experiment.py",
+      "sha256": "de1015efef384b5c318b7a5f343776109771043ee99060e1a254ce196d3c3eb9"
+    },
+    {
+      "name": "cfd_presence_penalty_experiment.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_presence_penalty_experiment.py",
+      "description": "Matched presence penalty A/B with original paper prompt and repetition penalty fixed at 1.0.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_penalty_experiment.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_presence_penalty_experiment.py",
+      "sha256": "0ff5e38532e39c04a8a955c13859b85073f717c33035493adc9b7e2e9e6af3a0"
+    },
+    {
+      "name": "cfd_prompt_penalty_experiment.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_prompt_penalty_experiment.py",
+      "description": "Matched A/B: identical non-repetition prompt with penalties 1.0 and 1.05. Production memory unchanged.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_penalty_experiment.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_prompt_penalty_experiment.py",
+      "sha256": "804a3c9702128ac30839dce741c0f3ebf2f3ded49e4a31afd7fb8ef1ceadc0db"
+    },
+    {
+      "name": "cfd_prompt_repetition_experiment.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_prompt_repetition_experiment.py",
+      "description": "Prompt-only A/B on matched frames; no production prompt/cache modifications.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_penalty_experiment.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_prompt_repetition_experiment.py",
+      "sha256": "f6d9b35a32b3693bbb3f0eeedb2116420273665bca663503cb82ded00be87590"
+    },
+    {
+      "name": "cfd_caption_fallback_ab.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_caption_fallback_ab.py",
+      "description": "Isolated offline caption fallback comparison; API key stays in child environment.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_cloud_caption_guard.py",
+        "cfd_videomme_single.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_caption_fallback_ab.py",
+      "sha256": "ac61878510e7614df791ef3faf93148d95792c0efa610f1da6ec0017b96ac54e"
+    },
+    {
+      "name": "cfd_cloud_caption_guard.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_cloud_caption_guard.py",
+      "description": "Streaming cloud caption validation with at most one retry; never accept partial text.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_cloud_caption_guard.py",
+      "sha256": "e2593517fd92ac8bdf31bedd2bc3fc65456ac5e3191c16f408566623d49b63e0"
+    },
+    {
+      "name": "cfd_cloud_guard_retest.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_cloud_guard_retest.py",
+      "description": "Targeted cloud-guard test for video LqaSTy0swNE, 690-720 seconds.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_cloud_caption_guard.py",
+        "cfd_penalty_experiment.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_cloud_guard_retest.py",
+      "sha256": "ee05528a8f1b430088bc3d3adc051af620861a5f2eaa2b2b9f4bf8111dc6f991"
+    },
+    {
+      "name": "cfd_ktv_sampling_experiment.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_ktv_sampling_experiment.py",
+      "description": "KTV frame selection adapted to cached 30-second clips; no token pruning.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_penalty_experiment.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_ktv_sampling_experiment.py",
+      "sha256": "0e9e9b7061635c5a016780a699f7b924b316da7f2d96751256f9e27a2d7e0dd1"
+    },
+    {
+      "name": "cfd_repair_event_structure.py",
+      "category": "experiments/caption",
+      "navigation": "modules/experiments/caption/cfd_repair_event_structure.py",
+      "description": "Bounded image-grounded structure repair for one event, retaining the original response.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/caption/cfd_repair_event_structure.py",
+      "sha256": "140f340c711dd82444cb377044b9fe08e77a7c683ca8e98b8fbf281b0d9b2014"
+    },
+    {
+      "name": "cfd_evidence_scope.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_evidence_scope.py",
+      "description": "Experimental stopping guard; default CFD pipeline is unchanged.",
+      "direct_project_imports": [
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_evidence_scope.py",
+      "sha256": "04f354515ed11e50c7c36e40ced3f12abb0f36c434d71d4431da63459e5ded76"
+    },
+    {
+      "name": "cfd_semantic_option_retest.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_semantic_option_retest.py",
+      "description": "Retest the same five memories with semantic option matching; no offline regeneration.",
+      "direct_project_imports": [
+        "cfd_evidence_scope.py",
+        "cfd_memory_qa_compare.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_semantic_option_retest.py",
+      "sha256": "fa34c3d2f59b4508a6220377c89f101de19ca66e7a82f22859a27be6def8477a"
+    },
+    {
+      "name": "cfd_paper_prompts_ktv_five.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_paper_prompts_ktv_five.py",
+      "description": "Five KTV videos with paper Table24/25 prompts; keep semantic QA and scope guards.",
+      "direct_project_imports": [
+        "cfd_memory_qa_compare.py",
+        "cfd_paper_router_test.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_paper_prompts_ktv_five.py",
+      "sha256": "eb3cae65332cfb0f1ce6c876b85cc66c61c32ec5e66aa9d687b7132b4c576620"
+    },
+    {
+      "name": "cfd_uniform_card_test.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_uniform_card_test.py",
+      "description": "Uniform 1FPS card-magic control using identical source candidate pixels and intervals.",
+      "direct_project_imports": [
+        "cfd_evidence_scope.py",
+        "cfd_memory_qa_compare.py",
+        "cfd_semantic_option_retest.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_uniform_card_test.py",
+      "sha256": "2a019d88973f318377784e34fa600f0535e4e856c45d588ab677b853b4242694"
+    },
+    {
+      "name": "cfd_localization_retest.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_localization_retest.py",
+      "description": "Fresh online retest of 670-3 with candidate filtering and bounded semantic retry.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_monitored_retest.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_token_accounting.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_localization_retest.py",
+      "sha256": "4565d635f096cf589bb06d04ecccf7f99b5ac896a0b67ac88bbaf0e025381d68"
+    },
+    {
+      "name": "cfd_cloud_frame_first.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_cloud_frame_first.py",
+      "description": "Q15 frame-first online multimodal experiment. Direct DeepSeek image inputs; no local captioning.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_consistency_visual_retry.py",
+        "cfd_long_video_test.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_cloud_frame_first.py",
+      "sha256": "b66b1aab00df7f99dc0447114e305a2f3fbf9f5763d84cf44c1c4991583a8daf"
+    },
+    {
+      "name": "cfd_consistency_visual_retry.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_consistency_visual_retry.py",
+      "description": "One bounded consistency-triggered visual retry; frozen candidates, no answer-key leakage.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_long_video_test.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_consistency_visual_retry.py",
+      "sha256": "1a1a92907017ceb9ecde81084784a134c9d2d1ff8aa2f193590e1eeef6e89888"
+    },
+    {
+      "name": "cfd_online_description_answer.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_online_description_answer.py",
+      "description": "Online answer from independent local descriptions only; not direct online image reasoning.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_long_video_test.py",
+        "cfd_pipeline.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_online_description_answer.py",
+      "sha256": "b92fa81dd05be8de2eaa2639ea1d1eb65aa5e5eb40d8d64368774a3e1c0379e2"
+    },
+    {
+      "name": "cfd_timestamp_perception.py",
+      "category": "experiments/qa",
+      "navigation": "modules/experiments/qa/cfd_timestamp_perception.py",
+      "description": "Independent local visual descriptions; no old memories, options, candidate answers or references.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_consistency_visual_retry.py",
+        "cfd_long_video_test.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/experiments/qa/cfd_timestamp_perception.py",
+      "sha256": "2b60d85215512032c45d786a19d718661817019f6865db9dfa3eb0bdc3a70adf"
+    },
+    {
+      "name": "cfd_time_notes_ab.py",
+      "category": "experiments/time",
+      "navigation": "modules/experiments/time/cfd_time_notes_ab.py",
+      "description": "Matched two-arm diagnostic: only program-computed time notes differ. No time-range guard.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_long_video_test.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/experiments/time/cfd_time_notes_ab.py",
+      "sha256": "2df7a19fc5cf0ea5b3875826b8bd956ae122df3f25050dd0e0f9c4af9fc17602"
+    },
+    {
+      "name": "cfd_istanbul_time_ab.py",
+      "category": "experiments/time",
+      "navigation": "modules/experiments/time/cfd_istanbul_time_ab.py",
+      "description": "Retest historical Istanbul Q04 using the original clip-only index, with/without time notes.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_mcq_test.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/experiments/time/cfd_istanbul_time_ab.py",
+      "sha256": "9a85f2e56710f7430249f62c1e790870f6dc91ce6d4fa17eaff235e83764b37a"
+    },
+    {
+      "name": "cfd_sequence_tool.py",
+      "category": "experiments/sequence",
+      "navigation": "modules/experiments/sequence/cfd_sequence_tool.py",
+      "description": "Deterministic three-valued ordered-evidence matching. No model calls or answer keys.",
+      "direct_project_imports": [],
+      "implementation": "modules/experiments/sequence/cfd_sequence_tool.py",
+      "sha256": "c647b520abc39c5e9c352f2f6d450aa0e68866ddb711882077881b6d967fd51a"
+    },
+    {
+      "name": "cfd_sequence_adapter.py",
+      "category": "experiments/sequence",
+      "navigation": "modules/experiments/sequence/cfd_sequence_adapter.py",
+      "description": "Optional local semantic adapter for EXPLICIT delimited option lists.\nPositive text support only: absence is not inferred. The general core also accepts reviewed false facts.",
+      "direct_project_imports": [
+        "cfd_sequence_tool.py"
+      ],
+      "implementation": "modules/experiments/sequence/cfd_sequence_adapter.py",
+      "sha256": "a835800fe03c7efe0f92033d8924ae6244b740ac25259898879356d616158e69"
+    },
+    {
+      "name": "cfd_sequence_demo.py",
+      "category": "experiments/sequence",
+      "navigation": "modules/experiments/sequence/cfd_sequence_demo.py",
+      "description": "Q15 demonstration. Final matching is deterministic; intermediate semantic extraction is local 8B.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_long_video_test.py",
+        "cfd_run_monitor.py",
+        "cfd_sequence_adapter.py",
+        "cfd_sequence_tool.py",
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/experiments/sequence/cfd_sequence_demo.py",
+      "sha256": "36c786fe35b9f452a837ee807cc30bad5a0f62a4ae52690afe70e2f5491329f4"
+    },
+    {
+      "name": "cfd_batch_ktv.py",
+      "category": "experiments/batch",
+      "navigation": "modules/experiments/batch/cfd_batch_ktv.py",
+      "description": "Sequential KTV/CFD benchmark runner. Keys remain in process memory/environment.",
+      "direct_project_imports": [],
+      "implementation": "modules/experiments/batch/cfd_batch_ktv.py",
+      "sha256": "be708475c7511fbe3c0f7962a62fbb60a878c8f0d6535a71f75c74a8bff09f16"
+    },
+    {
+      "name": "cfd_next_video.py",
+      "category": "experiments/batch",
+      "navigation": "modules/experiments/batch/cfd_next_video.py",
+      "description": "Private-key launcher for the next KTV test. Does not save the key.",
+      "direct_project_imports": [
+        "cfd_memory_qa_compare.py"
+      ],
+      "implementation": "modules/experiments/batch/cfd_next_video.py",
+      "sha256": "7babdbe96c1c24111a8ede16cfd3014eccb04e28891a90bc244c4488823643df"
+    },
+    {
+      "name": "cfd_monitored_retest.py",
+      "category": "experiments/batch",
+      "navigation": "modules/experiments/batch/cfd_monitored_retest.py",
+      "description": "Fresh full 20-question retest with JSON, time conversion, step timing and GPU sampling.",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_json_output.py",
+        "cfd_long_video_test.py",
+        "cfd_pipeline.py",
+        "cfd_run_monitor.py",
+        "cfd_time_normalization.py",
+        "cfd_token_accounting.py"
+      ],
+      "implementation": "modules/experiments/batch/cfd_monitored_retest.py",
+      "sha256": "87e0b783d4d14044936dbc3b26cc7e1f791fcf2c32c983aa8186ccabe80be1d7"
+    },
+    {
+      "name": "cfd_memory_first_online.py",
+      "category": "experiments/batch",
+      "navigation": "modules/experiments/batch/cfd_memory_first_online.py",
+      "description": "Memory-first full 20 questions; DeepSeek handles every online stage including images.",
+      "direct_project_imports": [
+        "cfd_monitored_retest.py"
+      ],
+      "implementation": "modules/experiments/batch/cfd_memory_first_online.py",
+      "sha256": "a6088f363fd5dab23dd5f6c2bd0f48b7d04937880c8d360fae81dbbf2df78766"
+    },
+    {
+      "name": "start_throne_deepseek.py",
+      "category": "experiments/batch",
+      "navigation": "modules/experiments/batch/start_throne_deepseek.py",
+      "description": "Enter the key privately, then launch the authorized DeepSeek diagnostic in the background.",
+      "direct_project_imports": [],
+      "implementation": "modules/experiments/batch/start_throne_deepseek.py",
+      "sha256": "ff2229ad18918ee089dd5dbea7ff5b3d5d968bbf7d74df81c80bb4288263bc95"
+    },
+    {
+      "name": "test_cfd_answer_contract.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_answer_contract.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_pipeline.py",
+        "test_cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_answer_contract.py",
+      "sha256": "9625500dc6916b6fe3d5be3aa3b92052fcbd2064a418e01fb90940ea236ca237"
+    },
+    {
+      "name": "test_cfd_cloud_caption_guard.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_cloud_caption_guard.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_cloud_caption_guard.py"
+      ],
+      "implementation": "modules/checks/test_cfd_cloud_caption_guard.py",
+      "sha256": "1625499652f3aaa8c0f02c82a63d427f8e06ca49d9cc74c4c67565526ff08c6e"
+    },
+    {
+      "name": "test_cfd_cloud_frame_first.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_cloud_frame_first.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_cloud_frame_first.py",
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/checks/test_cfd_cloud_frame_first.py",
+      "sha256": "0a06a1d634cbe75e31a039ff72d34fcd6aacd70e9782afd1ece7848a77263b01"
+    },
+    {
+      "name": "test_cfd_consistency_visual_retry.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_consistency_visual_retry.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_consistency_visual_retry.py",
+        "cfd_run_monitor.py",
+        "test_cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_consistency_visual_retry.py",
+      "sha256": "ae5f3e2599032dce1b049a0418287b55c0fcf44e34a2846584ee71ada6184521"
+    },
+    {
+      "name": "test_cfd_evidence_scope.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_evidence_scope.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_evidence_scope.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_evidence_scope.py",
+      "sha256": "8dcc9600ca4d0bf01099ad82e1ff065343ed0ad266c21aaa2aa487cad2f80fe5"
+    },
+    {
+      "name": "test_cfd_json_output.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_json_output.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_json_output.py",
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_json_output.py",
+      "sha256": "2d9b8049dda93f2c57683cf45f8ece29372089ecbe0ef5a9f1d0defb1dc95bd0"
+    },
+    {
+      "name": "test_cfd_ktv_offline.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_ktv_offline.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_ktv_offline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_ktv_offline.py",
+      "sha256": "2c6b6988b9a179781356eed27726d1e0736adc2cabf642b2f881164a4718aa93"
+    },
+    {
+      "name": "test_cfd_long_video_test.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_long_video_test.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_long_video_test.py"
+      ],
+      "implementation": "modules/checks/test_cfd_long_video_test.py",
+      "sha256": "dc8672c6841e5cd6c799b1fef2a171663b5a1c809c048497ea4edb8c732d25a9"
+    },
+    {
+      "name": "test_cfd_mcq_test.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_mcq_test.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_mcq_test.py"
+      ],
+      "implementation": "modules/checks/test_cfd_mcq_test.py",
+      "sha256": "437544dee4b65e6851ec42b60aec215d94ed6c33a6bcbf1d58e1e35b2ca0d1ed"
+    },
+    {
+      "name": "test_cfd_mcq_visual.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_mcq_visual.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_mcq_test.py",
+        "cfd_mcq_visual.py"
+      ],
+      "implementation": "modules/checks/test_cfd_mcq_visual.py",
+      "sha256": "ae5b16a44cc30251fa9fe277deaa98127ba40a87deea2db68445e293996822e4"
+    },
+    {
+      "name": "test_cfd_offline_pipeline.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_offline_pipeline.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_caption_clips.py",
+        "cfd_caption_events.py",
+        "cfd_offline_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_offline_pipeline.py",
+      "sha256": "5548d68c7182689a680a0eef10b8fdf0065f92c4eab7dd934759241ca604c10b"
+    },
+    {
+      "name": "test_cfd_pipeline.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_pipeline.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_pipeline.py",
+      "sha256": "059dfab30ffbb68b0c5a79c6e8bf5fb6dd1b54e1073a956ed3e58ed2eb4755cd"
+    },
+    {
+      "name": "test_cfd_router_contract.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_router_contract.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_json_output.py",
+        "test_cfd_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_router_contract.py",
+      "sha256": "57f9272ea438bedb203e9c46638edaab0308884edffe41d55fb28206a335bde9"
+    },
+    {
+      "name": "test_cfd_run_monitor.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_run_monitor.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_run_monitor.py"
+      ],
+      "implementation": "modules/checks/test_cfd_run_monitor.py",
+      "sha256": "5ec2825e544b155535cc6aebbe33901c3de99c1e72d45bfb3d7851d2d0c6decd"
+    },
+    {
+      "name": "test_cfd_sequence_adapter.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_sequence_adapter.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_sequence_adapter.py",
+        "cfd_sequence_tool.py"
+      ],
+      "implementation": "modules/checks/test_cfd_sequence_adapter.py",
+      "sha256": "0fc854ed05602ab0738f07d6ecfd10e701daee593c196378b9a8508c29120c8f"
+    },
+    {
+      "name": "test_cfd_sequence_tool.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_sequence_tool.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_sequence_tool.py"
+      ],
+      "implementation": "modules/checks/test_cfd_sequence_tool.py",
+      "sha256": "5be75d4c9272ab3b48637b455cd6d31767723d02943c7763c3658bf21b593ecd"
+    },
+    {
+      "name": "test_cfd_split_pipeline.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_split_pipeline.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_split_pipeline.py"
+      ],
+      "implementation": "modules/checks/test_cfd_split_pipeline.py",
+      "sha256": "479d90ff47fc20ff7f5be8ac8e20290a8b8e36be9f2d02b31ce7406713a953e6"
+    },
+    {
+      "name": "test_cfd_time_normalization.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_time_normalization.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_time_normalization.py"
+      ],
+      "implementation": "modules/checks/test_cfd_time_normalization.py",
+      "sha256": "f861bb3c6236bc70087d056dca4e140b9a6d507786d3d82ef03997948d50822e"
+    },
+    {
+      "name": "test_cfd_token_accounting.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_cfd_token_accounting.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [
+        "cfd_json_output.py",
+        "cfd_token_accounting.py"
+      ],
+      "implementation": "modules/checks/test_cfd_token_accounting.py",
+      "sha256": "41c5b61f942afd28c6e1d39688590fa8bbff0e7f7da95e871ac7c271b6d64e2c"
+    },
+    {
+      "name": "test_start_throne_deepseek.py",
+      "category": "checks",
+      "navigation": "modules/checks/test_start_throne_deepseek.py",
+      "description": "逻辑检查/模拟测试",
+      "direct_project_imports": [],
+      "implementation": "modules/checks/test_start_throne_deepseek.py",
+      "sha256": "442e8caab8626d427c1f632c9d85f4ff91c11dfe4c5893140f3cdd9718792e7b"
+    }
+  ],
+  "migration_record": "docs/latest_layout_migration.json"
+}

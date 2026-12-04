@@ -1,0 +1,21 @@
+排序类问题工具使用说明
+
+主文件：cfd_sequence_tool.py。核心仅依赖Python标准库，不调用模型，不读取参考答案。
+调用：from cfd_sequence_tool import match_sequence
+结果：match_sequence(observations, options, target_times_seconds=[5,10])
+命令行：python cfd_sequence_tool.py --input sequence_tool_example.json
+
+输入示例见sequence_tool_example.json。每个时点记录facts，取值为true、false或null；已知事实必须带证据文字。选项拆成同样数量的有序步骤，每个步骤使用all_of列出所需事实。时间单位统一为秒，默认仅匹配目标前后1秒内的最近观察；不会把985秒证据用到795秒。
+
+输出包含每一项支持、冲突、未知及证据。只在唯一选项全部得到支持时给出候选selected_option；多个选项都支持、证据不足或全部冲突时不给候选。requires_verification=true时应继续核验证据或拒答，不可直接作为确定答案。未提到某物不等于该物不存在。
+
+可作为函数工具：cfd_sequence_tool_spec.json提供声明；调用方用json.loads读取参数，再调用run_tool(arguments)。不要eval模型输出。不自动修改原有CFD流水线，仅供排序类问题显式调用。
+
+可选适配层：cfd_sequence_adapter.py。
+只支持调用方明确指定的分隔符列表，例如三个逗号分隔的场景。先按分隔符保留选项原文并拆成三个步骤；数量不符会报错，不猜测自然语言边界。每个时点的独立描述分别核对条件，不给该步骤选项字母、其他时点或答案表。模型输出受JSON Schema约束，证据引用不匹配则降为未知；该文本适配层不从缺失描述推断否定事实。
+
+运行真实示例：python cfd_sequence_demo.py（需项目现有环境及本地8B服务）。不需要DeepSeek密钥。
+核心通用测试及项目回归共56项通过，包含未知、冲突、多解、时间越界、请求顺序、输入不变与引用校验。
+第15题实际示例目前返回insufficient_evidence，未自动得到C：语义证据转换尚不充分。工具不以参考答案修补输入，不将本次试跑计为新的整轮成绩。
+
+重要边界：它检查结构化证据与顺序，不保证视觉识别或语义映射正确。精确引用也不等于逻辑支持。题型识别和在CFD主流程中自动调度此工具尚未接入。

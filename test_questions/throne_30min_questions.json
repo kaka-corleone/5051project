@@ -1,0 +1,202 @@
+[
+  {
+    "id": "Q01",
+    "question": "At about 05:15, what is the armored messenger doing on the ground?",
+    "options": {
+      "A": "Supporting himself on his hands and knees",
+      "B": "Swimming in water",
+      "C": "Standing on a ladder",
+      "D": "Lying face-up in a bed"
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "At about 07:15, how many armored men are seated in the foreground row?",
+    "options": {
+      "A": "Two",
+      "B": "Five",
+      "C": "Three",
+      "D": "Seven"
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "At about 09:15, how do the two armored men move through the forest?",
+    "options": {
+      "A": "On bicycles",
+      "B": "In a boat",
+      "C": "On horseback",
+      "D": "On a cart"
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "Around 12:15, what small structure is visible ahead of the two warriors?",
+    "options": {
+      "A": "A stone bridge",
+      "B": "A modern concrete tower",
+      "C": "A sailing ship",
+      "D": "A thatched-roof hut or enclosure"
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "Around 13:15, what is the long-haired person operating inside the enclosure?",
+    "options": {
+      "A": "A spinning wheel",
+      "B": "A printing press",
+      "C": "A cooking stove",
+      "D": "A drum"
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "At about 18:15, what is the hair of the seated person like?",
+    "options": {
+      "A": "Short and dark",
+      "B": "Long and light-colored",
+      "C": "Hidden entirely by a helmet",
+      "D": "Bald with no visible hair"
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "Around 20:15, what strongly limits the visibility of the mounted figures?",
+    "options": {
+      "A": "A brick wall",
+      "B": "Heavy snow covering the lens",
+      "C": "Dense fog",
+      "D": "An underwater view"
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "At about 23:15, how many armored men sit on the ground facing one another?",
+    "options": {
+      "A": "One",
+      "B": "Four",
+      "C": "Six",
+      "D": "Two"
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "Around 25:15, what burns on stands beside the seated group in the courtyard?",
+    "options": {
+      "A": "Torches",
+      "B": "Electric lamps",
+      "C": "Candles on a birthday cake",
+      "D": "Fireworks launched overhead"
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "At about 28:15, where are the man and woman positioned?",
+    "options": {
+      "A": "Standing on a bridge",
+      "B": "Seated on the floor inside a traditional room",
+      "C": "Riding horses in a forest",
+      "D": "Sitting in a boat"
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "At about 13:15, on which side of the long-haired person does the large wheel appear to the viewer?",
+    "options": {
+      "A": "On the viewer's left",
+      "B": "Directly above the person's head",
+      "C": "On the viewer's right",
+      "D": "Behind the camera"
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "At about 28:15, where does the woman sit relative to the man in the image?",
+    "options": {
+      "A": "To the viewer's left of the man",
+      "B": "Directly behind him and completely hidden",
+      "C": "On his shoulders",
+      "D": "To the viewer's right of the man"
+    }
+  },
+  {
+    "id": "Q13",
+    "question": "At about 29:15, in which direction is the standing man facing?",
+    "options": {
+      "A": "Away from the camera, toward the open courtyard",
+      "B": "Directly toward the camera",
+      "C": "Up toward the ceiling",
+      "D": "Face-down toward the floor"
+    }
+  },
+  {
+    "id": "Q14",
+    "question": "Which occurs earlier: the foreground row of seated armored men around 07:15, or the two horsemen in the forest around 09:15?",
+    "options": {
+      "A": "The forest horsemen occur earlier",
+      "B": "The seated row occurs earlier",
+      "C": "They occur simultaneously in a split screen",
+      "D": "Neither appears"
+    }
+  },
+  {
+    "id": "Q15",
+    "question": "Which sequence matches the scenes around 12:15, 13:15, and 20:15?",
+    "options": {
+      "A": "Horsemen in fog, wheel indoors, thatched enclosure",
+      "B": "Wheel indoors, horsemen in fog, thatched enclosure",
+      "C": "Thatched enclosure, long-haired person with wheel, horsemen in fog",
+      "D": "Thatched enclosure, modern train, horsemen in fog"
+    }
+  },
+  {
+    "id": "Q16",
+    "question": "Which comes later: the two men sitting in the open field around 23:15, or the torch-lit courtyard gathering around 25:15?",
+    "options": {
+      "A": "The two men in the open field",
+      "B": "They are simultaneous views",
+      "C": "Neither appears",
+      "D": "The torch-lit courtyard gathering"
+    }
+  },
+  {
+    "id": "Q17",
+    "question": "Between about 28:15 and 29:15, what change is visible in the man's posture?",
+    "options": {
+      "A": "He changes from sitting on the floor to standing at the opening",
+      "B": "He changes from swimming to climbing",
+      "C": "He changes from riding a horse to lying in bed",
+      "D": "He remains seated throughout both views"
+    }
+  },
+  {
+    "id": "Q18",
+    "question": "What means of travel appears both with the forest warriors around 09:15 and with the silhouettes around 20:15?",
+    "options": {
+      "A": "Bicycles",
+      "B": "Horses",
+      "C": "Motorcars",
+      "D": "Boats"
+    }
+  },
+  {
+    "id": "Q19",
+    "question": "Which description correctly contrasts the person around 13:15 and the pair around 28:15?",
+    "options": {
+      "A": "A man repairs a car; later two people swim",
+      "B": "A child cooks; later two people fly a kite",
+      "C": "A long-haired person sits beside a wheel; later a man and woman sit in a room",
+      "D": "A person rows a boat; later two people climb a mountain"
+    }
+  },
+  {
+    "id": "Q20",
+    "question": "Which recurring feature is visible with the armored men around 05:15 and again with the courtyard group around 25:15?",
+    "options": {
+      "A": "Umbrellas held over every person",
+      "B": "Wheeled suitcases",
+      "C": "Handheld electric flashlights",
+      "D": "Tall banners or standards"
+    }
+  }
+]

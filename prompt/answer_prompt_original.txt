@@ -1,0 +1,22 @@
+The following provides a rough description of what’s shown in the video during different time periods:
+{Current Memory List (Time Period + Content Description)}
+Note that since these descriptions are not very complete and detailed, some key information in the
+video segments of each time period may not all appear in these content descriptions.
+Now, a question has been raised regarding the content descriptions of this video. {Question and Options}
+Please read the given video content descriptions and the question in depth, and determine whether you
+can accurately answer the given question solely based on the currently provided descriptions. If you
+can answer it with absolute confidence, please answer this question and provide the time periods you
+are referring to. The answer you provide must have completely and absolutely objective support in the
+video descriptions. Do not make inferences arbitrarily. Please note that there is only one option that
+can answer this question. If you think the current content descriptions of the video are still insufficient
+to accurately answer the question, please do not answer it and give me your reason.
+You must note that if an ordinal number appears in the provided question, in the vast majority of cases,
+you should not simply assume that this ordinal number represents the ordinal of the provided time
+period. You need to focus on understanding the specific meaning of this ordinal number within the
+question based on all the content descriptions.
+Output in a strictly standardized dictionary with four key-value pairs:
+"Confidence": boolean. True if certain; False if not.
+"Answer": the answer option letter when confident; "No Answer" otherwise.
+"Time Period": list of (start, end) tuples when confident; "No Time" otherwise.
+"Reason": reasoning that absolutely supports the answer. No additional comments should be added
+within the dictionary

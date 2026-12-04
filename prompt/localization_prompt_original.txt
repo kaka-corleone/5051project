@@ -1,0 +1,15 @@
+There is currently a video with a total duration of {video length} seconds. The following gives a general
+description of what is shown in the video during certain time periods: {Current Memory List (Time
+Period + Content Description)}
+Now, a question has been raised regarding this entire video. {Question and Options}
+Please read the given video content descriptions and the question in depth. You do not need to answer
+this question.
+Your task is to identify, based on the video content in each time period, the single time period that is
+most relevant to the question and that you think requires further elaboration of its video content details
+to make the answer to this question more explicit. Notably, you only need to select the most relevant
+one from the time periods other than the following already-explored periods: {Already Searched Time
+Periods}
+Output in a strictly standardized dictionary with two key-value pairs:
+"Time Period": list containing the single most relevant (start, end).
+"Reason": justification for the selected time period. No additional comments should be added within
+the dictionary

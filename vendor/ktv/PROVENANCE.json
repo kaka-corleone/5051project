@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/hktk07/KTV",
+  "copied_from": "/root/autodl-tmp/CFD/outputs/videomme/batch_ktv_1796305313260965282/videos/Cb91B0wZYLE/offline_001/official_source",
+  "purpose": "CFD uses official clustering function only; not full token pruning",
+  "sha256": {
+    "cluster_keyframe_and_order.py": "112c14601997b85b7ec9937cb43017a75354d3bca2c263df0db1843c60e28a30",
+    "keyframe_select_new.py": "050b794e53e2a3c4ef9d94580b09f2e3271d931d2c24c1b58c615a65dc30c3ad"
+  },
+  "license_note": "Preserve and consult upstream license when redistributing."
+}

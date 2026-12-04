@@ -1,0 +1,139 @@
+{
+  "note": "自拟诊断题。基于30个抽样时间点与当前片段索引核对，不属于正式基准。前8题文字索引有证据；后2题视频画面有答案但当前索引遗漏。请仅将question和options提交给待测模型，不要提交参考答案或index_expected_confidence。",
+  "answers": [
+    {
+      "id": "Q01",
+      "video_answer": "B",
+      "verified_frame_times_seconds": [
+        58
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        1,
+        2
+      ],
+      "reason": "城市标题显示伊斯坦布尔，当前索引也明确记录该名称。"
+    },
+    {
+      "id": "Q02",
+      "video_answer": "A",
+      "verified_frame_times_seconds": [
+        84
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        2,
+        3
+      ],
+      "reason": "早餐画面可见玻璃茶杯和碟子，片段描述亦有记录。"
+    },
+    {
+      "id": "Q03",
+      "video_answer": "D",
+      "verified_frame_times_seconds": [
+        245,
+        261
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        7,
+        8
+      ],
+      "reason": "学习介绍结束后转入巴拉特街区和彩色建筑，索引保存了这一转场。"
+    },
+    {
+      "id": "Q04",
+      "video_answer": "C",
+      "verified_frame_times_seconds": [
+        285,
+        296
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        9,
+        10
+      ],
+      "reason": "猫的连续镜头与投喂设施均出现在这一时段，索引也集中描述了猫。"
+    },
+    {
+      "id": "Q05",
+      "video_answer": "B",
+      "verified_frame_times_seconds": [
+        376
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        12
+      ],
+      "reason": "车身文字可见TRAFIK POLISI，索引记录相同文字。"
+    },
+    {
+      "id": "Q06",
+      "video_answer": "C",
+      "verified_frame_times_seconds": [
+        446,
+        458
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        14,
+        15
+      ],
+      "reason": "头巾画面呈蓝绿/青蓝色，索引描述为light blue headscarf和blue hijab，属于近似颜色表达。"
+    },
+    {
+      "id": "Q07",
+      "video_answer": "A",
+      "verified_frame_times_seconds": [
+        486
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        16
+      ],
+      "reason": "露台画面可见飞近食物的海鸥；索引也记录了喂海鸥的过程。"
+    },
+    {
+      "id": "Q08",
+      "video_answer": "D",
+      "verified_frame_times_seconds": [
+        84,
+        214,
+        486,
+        623
+      ],
+      "index_expected_confidence": true,
+      "relevant_clip_ids": [
+        2,
+        7,
+        16,
+        20
+      ],
+      "reason": "按正片时间排序可得到早餐、学习介绍、露台喂海鸥、乘船日落；需排除片头混剪。"
+    },
+    {
+      "id": "Q09",
+      "video_answer": "B",
+      "verified_frame_times_seconds": [
+        593
+      ],
+      "index_expected_confidence": false,
+      "relevant_clip_ids": [
+        19
+      ],
+      "reason": "画面字幕写着船票很便宜，但目前相关文字索引没有记录这一价格评价。仅依据现有索引，应回答证据不足。"
+    },
+    {
+      "id": "Q10",
+      "video_answer": "C",
+      "verified_frame_times_seconds": [
+        98
+      ],
+      "index_expected_confidence": false,
+      "relevant_clip_ids": [
+        3
+      ],
+      "reason": "画面字幕称其为土豆饼；当前索引只泛称pastry，没有明确记录土豆。仅依据现有索引，应回答证据不足。"
+    }
+  ]
+}

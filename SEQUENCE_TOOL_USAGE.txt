@@ -1,0 +1,42 @@
+Sequence matching tool — usage and boundaries
+
+Files
+cfd_sequence_tool.py: deterministic match_sequence(), run_tool(), TOOL_SPEC and CLI. Standard library only.
+cfd_sequence_tool_spec.json: function-tool declaration.
+cfd_sequence_adapter.py: optional local-model semantic adapter. Uses JSON Schema output and validates evidence quotes.
+cfd_sequence_demo.py: a Q15 demonstration using previously generated independent descriptions.
+sequence_tool_example.json: a generic door-open/door-closed example, not a video-answer fixture.
+
+Core use
+from cfd_sequence_tool import match_sequence
+result = match_sequence(observations, options, target_times_seconds=[5, 10])
+
+CLI
+/root/miniconda3/bin/python cfd_sequence_tool.py --input sequence_tool_example.json
+
+Inputs
+observations: [{timestamp_seconds: number, facts: {fact_id: {value: true/false/null, evidence: source_quote, source: optional_source_id}}}]. Known values need a nonempty evidence quote. Missing facts and null mean unknown, not false.
+options: an object keyed by option IDs. Each option is a list of time-ordered steps, one per target time. Each step has all_of, a nonempty list of {fact: fact_id, value: expected_boolean}.
+target_times_seconds: preserve the requested order. If omitted, use chronological observation times.
+tolerance_seconds: default 1.0. Evidence outside this distance cannot support the requested time. Tied nearest observations are ambiguous. Duplicate observation timestamps must be consolidated explicitly.
+
+Outputs
+Each option and each step receives supported, conflict or unknown, with matched timestamps and evidence quotes.
+unique_supported: one option fully supported. selected_option is only a candidate.
+ambiguous: multiple options fully supported, no selected option.
+insufficient_evidence: none fully supported, at least one unknown option.
+no_match: every option has an explicit conflict.
+If unresolved alternatives remain, requires_verification is true even for a unique supported candidate. A caller must not equate selected_option with a confident final answer. Retrieve missing evidence or abstain when verification is required.
+
+Agent use
+Register TOOL_SPEC through a compatible function-tool interface, decode arguments as JSON, and call run_tool(arguments). Never execute generated Python or eval() on model output. This module does not automatically change the existing CFD loop, and only applies to ordered-sequence questions.
+
+Semantic adapter
+For explicitly delimited sequence lists only, the caller declares a delimiter (default comma). The adapter splits every option into exactly one clause per requested time, preserving the original text and order. Any other format must be translated to structured clauses explicitly; it is not guessed. A clause becomes a reusable condition definition.
+Each timestamp description is independently checked against the flat condition list, without option IDs or reference answers. JSON Schema constrains shape. Positive facts require exact quote lists from that description. This text-only adapter never infers negative facts; absent/unmentioned/unsupported conditions stay unknown.
+Exact quotes do not prove that the stated condition follows logically. Semantic evidence extraction can still fail. Unresolved alternatives require review; do not force a final answer.
+
+Run local demonstration
+/root/miniconda3/bin/python cfd_sequence_demo.py
+It uses the existing local qwen3-vl-8b endpoint, no DeepSeek key. It writes structured inputs, semantic conversion traces, match details, performance data, and a separate demo report under outputs/throne_30min_test/sequence_tool_demo_<timestamp>.
+The example is a diagnostic, not a new full-suite score. No reference letter or timestamp-specific answer is hardcoded in match_sequence().

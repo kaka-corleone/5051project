@@ -1,0 +1,67 @@
+{
+  "observations": [
+    {
+      "timestamp_seconds": 5,
+      "facts": {
+        "door_open": {
+          "value": true,
+          "evidence": "The door is open.",
+          "source": "frame_5"
+        }
+      }
+    },
+    {
+      "timestamp_seconds": 10,
+      "facts": {
+        "door_open": {
+          "value": false,
+          "evidence": "The door is closed.",
+          "source": "frame_10"
+        }
+      }
+    }
+  ],
+  "options": {
+    "A": [
+      {
+        "all_of": [
+          {
+            "fact": "door_open",
+            "value": false
+          }
+        ]
+      },
+      {
+        "all_of": [
+          {
+            "fact": "door_open",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "all_of": [
+          {
+            "fact": "door_open",
+            "value": true
+          }
+        ]
+      },
+      {
+        "all_of": [
+          {
+            "fact": "door_open",
+            "value": false
+          }
+        ]
+      }
+    ]
+  },
+  "target_times_seconds": [
+    5,
+    10
+  ],
+  "tolerance_seconds": 1
+}

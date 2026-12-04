@@ -1,0 +1,542 @@
+[
+  {
+    "video_id": "615",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Literature & Art",
+    "url": "https://www.youtube.com/watch?v=LCfBYE97rFk",
+    "videoID": "LCfBYE97rFk",
+    "question_id": "615-1",
+    "task_type": "Temporal Reasoning",
+    "question": "What does Paula Scher often do when she sits down at her desk as depicted in the video?",
+    "options": [
+      "A. Talking with colleagues.",
+      "B. Designing.",
+      "C. Reading her e-mail.",
+      "D. Accomplishing nothing."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "615",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Literature & Art",
+    "url": "https://www.youtube.com/watch?v=LCfBYE97rFk",
+    "videoID": "LCfBYE97rFk",
+    "question_id": "615-2",
+    "task_type": "Attribute Perception",
+    "question": "According to what is shown in the video, what is not true about the design for local people after the disaster?",
+    "options": [
+      "A. It gives local people a sense of identity.",
+      "B. It is called the emotional sign system.",
+      "C. Posters standing at every spot look similar in the scenery.",
+      "D. The design contains the name of the street."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "615",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Literature & Art",
+    "url": "https://www.youtube.com/watch?v=LCfBYE97rFk",
+    "videoID": "LCfBYE97rFk",
+    "question_id": "615-3",
+    "task_type": "Object Reasoning",
+    "question": "In line with the video evidence, which of the following features can not describe Paula Scher?",
+    "options": [
+      "A. Passionate for feminism.",
+      "B. Hard-working.",
+      "C. Patient.",
+      "D. Imaginative."
+    ],
+    "answer": "A"
+  },
+  {
+    "video_id": "660",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Geography",
+    "url": "https://www.youtube.com/watch?v=7MFKy7DJsCY",
+    "videoID": "7MFKy7DJsCY",
+    "question_id": "660-1",
+    "task_type": "Object Reasoning",
+    "question": "What specific evidence is presented to support the claim that the Maya in the Yucatan were more advanced than previously believed?",
+    "options": [
+      "A. The discovery of a massive, previously unknown pyramid complex.",
+      "B. The intricate carvings on the vault stones found in the pyramid.",
+      "C. The detailed analysis of dental plaque revealing a diverse diet.",
+      "D. The construction of the \"Stairway to Heaven\" estate with its elaborate architecture."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "660",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Geography",
+    "url": "https://www.youtube.com/watch?v=7MFKy7DJsCY",
+    "videoID": "7MFKy7DJsCY",
+    "question_id": "660-2",
+    "task_type": "Object Reasoning",
+    "question": "What evidence suggests that the Maya at \"Stairway to Heaven\" were wealthy plantation owners?",
+    "options": [
+      "A. The elaborate architecture of their homes.",
+      "B. The presence of gold and silver artifacts in their tombs.",
+      "C. The presence of sophisticated agricultural tools found at the site.",
+      "D. The analysis of food particles in dental plaque reveals a diverse diet."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "660",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Geography",
+    "url": "https://www.youtube.com/watch?v=7MFKy7DJsCY",
+    "videoID": "7MFKy7DJsCY",
+    "question_id": "660-3",
+    "task_type": "Object Reasoning",
+    "question": "What does the discovery of the feathered serpent carvings at the city of Uxmal suggest about the Maya civilization of the Yucatan?",
+    "options": [
+      "A. The Maya practiced human sacrifice rituals.",
+      "B. A new political ideology involving religious cults emerged in the region.",
+      "C. The Maya were adept at advanced engineering and architecture.",
+      "D. The Maya were influenced by other cultures from the south."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "661",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=CoPfYGgzCkM",
+    "videoID": "CoPfYGgzCkM",
+    "question_id": "661-1",
+    "task_type": "Information Synopsis",
+    "question": "What is the main content introduced in the video?",
+    "options": [
+      "A. The tips for soldiers to survive in the war.",
+      "B. The rules of war that all soldiers must abide by.",
+      "C. The historical background of famous battles in military history.",
+      "D. The history of human war."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "661",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=CoPfYGgzCkM",
+    "videoID": "CoPfYGgzCkM",
+    "question_id": "661-2",
+    "task_type": "Spatial Reasoning",
+    "question": "In what circumstances was the museum depicted in the video bombed?",
+    "options": [
+      "A. Museum was used to store fighter jets.",
+      "B. Museum was used to store a large number of tanks.",
+      "C. Museum was used to store many weapons.",
+      "D. The museum was used as a combat headquarters."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "661",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=CoPfYGgzCkM",
+    "videoID": "CoPfYGgzCkM",
+    "question_id": "661-3",
+    "task_type": "Temporal Reasoning",
+    "question": "What is the order in which the restrictions on the use of weapons under international law are introduced in the video?",
+    "options": [
+      "A. Chemical weapons and poisons, biological weapons, landmines, laser weapons, expanding and exploding bullets, weapons that spawn non-detectable fragments, flamethrowers and flame weapons, and cluster bombs.",
+      "B. Chemical weapons and poisons, biological weapons, landmines, laser weapons, expanding and exploding bullets, flamethrowers and flame weapons, cluster bombs.",
+      "C. Chemical weapons and poisons, biological weapons, laser weapons, weapons that spawn non-detectable fragments, flamethrowers and flame weapons, cluster bombs.",
+      "D. Chemical weapons and poisons, biological weapons, laser weapons, landmines, expanding and exploding bullets, flamethrowers and flame weapons, weapons that spawn non-detectable fragments, cluster bombs."
+    ],
+    "answer": "A"
+  },
+  {
+    "video_id": "670",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=P6Q7bQTnrjk",
+    "videoID": "P6Q7bQTnrjk",
+    "question_id": "670-1",
+    "task_type": "Information Synopsis",
+    "question": "What is the main case presented in the video?",
+    "options": [
+      "A. Popular YouTube home video blogger scams children's cases.",
+      "B. The Cheating Case of Popular YouTube Family Vlogger.",
+      "C. Domestic violence case of popular YouTube family vlogger.",
+      "D. Popular YouTube home video blogger's child abuse case."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "670",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=P6Q7bQTnrjk",
+    "videoID": "P6Q7bQTnrjk",
+    "question_id": "670-2",
+    "task_type": "Object Reasoning",
+    "question": "Who were the individuals in the video who were subsequently arrested for child abuse?",
+    "options": [
+      "A. Ruby Franke.",
+      "B. Ruby Franke and Jodi Hildebrandt.",
+      "C. Kevin Frankie and  Ruby Franke.",
+      "D. Ruby Franke , Jodi Hildebrandt and Pam Bacher."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "670",
+    "duration": "long",
+    "domain": "Knowledge",
+    "sub_category": "Law",
+    "url": "https://www.youtube.com/watch?v=P6Q7bQTnrjk",
+    "videoID": "P6Q7bQTnrjk",
+    "question_id": "670-3",
+    "task_type": "Object Reasoning",
+    "question": "What is the motivation behind Ruby Frank's unsolicited plea as mentioned in the video?",
+    "options": [
+      "A. She believes that by voluntarily pleading guilty, she can obtain a more lenient sentence, thereby reducing the sentence, so that she can return to her family as soon as possible, take care of her children and make up for her mistakes.",
+      "B. In order to protect herself from further public pressure and legal proceedings, and to restore family relations as soon as possible, she chose to plead guilty to quickly resolve the case.",
+      "C. Doesn't want to put her children through a long process and wants to reconcile with them by communicating that she recognises her mistakes and will take responsibility for them.",
+      "D. None of the above."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "703",
+    "duration": "long",
+    "domain": "Film & Television",
+    "sub_category": "Movie & TV Show",
+    "url": "https://www.youtube.com/watch?v=HP_J8x9lsUg",
+    "videoID": "HP_J8x9lsUg",
+    "question_id": "703-1",
+    "task_type": "Action Reasoning",
+    "question": "In the first half of the video, why did the big boy wearing a striped shirt refuse the request of the little boy wearing swimming goggles to watch TV together?",
+    "options": [
+      "A. Because the big boy wearing a striped shirt is going to watch the meteor shower, he doesn't have time to watch TV with the little boy.",
+      "B. Because the big boy wearing a striped shirt needs a little boy with swimming goggles to take care of his dog instead of watching TV.",
+      "C. Because the big boy wearing a striped shirt wants the little boy wearing swimming goggles to help him with his work instead of watching TV.",
+      "D. Because the big boy wearing a striped shirt wants to see his friends, he doesn't have time to watch TV with the little boy."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "703",
+    "duration": "long",
+    "domain": "Film & Television",
+    "sub_category": "Movie & TV Show",
+    "url": "https://www.youtube.com/watch?v=HP_J8x9lsUg",
+    "videoID": "HP_J8x9lsUg",
+    "question_id": "703-2",
+    "task_type": "Object Reasoning",
+    "question": "Why does Kevin hug and apologize to the boy named Holden in the middle of the video?",
+    "options": [
+      "A. Because Kevin did not greet the boy named Holden in the green hoodie.",
+      "B. Because the boy named Holden in the green hoodie was once injured while saving Kevin.",
+      "C. Because Kevin got married.",
+      "D. Because Kevin once failed to save the boy named Holden in the green hoodie."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "703",
+    "duration": "long",
+    "domain": "Film & Television",
+    "sub_category": "Movie & TV Show",
+    "url": "https://www.youtube.com/watch?v=HP_J8x9lsUg",
+    "videoID": "HP_J8x9lsUg",
+    "question_id": "703-3",
+    "task_type": "Action Reasoning",
+    "question": "Why does Kevin show a nervous state when answering the phone in the second half of the video?",
+    "options": [
+      "A. Kevin is concerned about the consequences of not completing the task requested by the caller on time.",
+      "B. Because the presence of the caller poses a threat to the relationship between Kevin and Holden.",
+      "C. Because the caller will threaten Kevin, Kevin is afraid of this danger.",
+      "D. Because Kevin doesn't want to tell the people on the phone about Holden's situation, he feels uneasy about the consequences of the lie being exposed."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "767",
+    "duration": "long",
+    "domain": "Sports Competition",
+    "sub_category": "Athletics",
+    "url": "https://www.youtube.com/watch?v=LqaSTy0swNE",
+    "videoID": "LqaSTy0swNE",
+    "question_id": "767-1",
+    "task_type": "Object Reasoning",
+    "question": "Why did the players of the Polish team feel down after the first set of games in the video?",
+    "options": [
+      "A. They failed in the last handover.",
+      "B. They finished the game but didn't break the record.",
+      "C. They were disqualified due to a rule violation.",
+      "D. They were injured during the games and couldn't continue."
+    ],
+    "answer": "A"
+  },
+  {
+    "video_id": "767",
+    "duration": "long",
+    "domain": "Sports Competition",
+    "sub_category": "Athletics",
+    "url": "https://www.youtube.com/watch?v=LqaSTy0swNE",
+    "videoID": "LqaSTy0swNE",
+    "question_id": "767-2",
+    "task_type": "Object Reasoning",
+    "question": "Why did the French team have no results in the second group of games in the video?",
+    "options": [
+      "A. Because they were disqualified for starting the race before the official signal.",
+      "B. Because they were unable to participate in the second group of games due to a scheduling conflict.",
+      "C. Because they used performance-enhancing substances in the second group of games.",
+      "D. Because they dropped the baton during their final handover."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "767",
+    "duration": "long",
+    "domain": "Sports Competition",
+    "sub_category": "Athletics",
+    "url": "https://www.youtube.com/watch?v=LqaSTy0swNE",
+    "videoID": "LqaSTy0swNE",
+    "question_id": "767-3",
+    "task_type": "Object Recognition",
+    "question": "Which team in the video has the best performance?",
+    "options": [
+      "A. Team Denmark.",
+      "B. Team USA.",
+      "C. Team Germany.",
+      "D. Team Jamaica."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "800",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Magic Show",
+    "url": "https://www.youtube.com/watch?v=Cb91B0wZYLE",
+    "videoID": "Cb91B0wZYLE",
+    "question_id": "800-1",
+    "task_type": "Temporal Reasoning",
+    "question": "What is the sequence in which the following magic tricks are performed in this video?\n(a) Joker inside the black Jacks sandwich is mysteriously replaced with the randomly chosen card.\n(b) The positions of Aces and random cards are swapped.\n(c) After a full circle of mixing up, the piles go back to where they started.\n(d) The order of cards is recovered from chaos.",
+    "options": [
+      "A. (c)(b)(a)(d).",
+      "B. (b)(a)(d)(c).",
+      "C. (d)(a)(c)(b).",
+      "D. (a)(c)(d)(b)."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "800",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Magic Show",
+    "url": "https://www.youtube.com/watch?v=Cb91B0wZYLE",
+    "videoID": "Cb91B0wZYLE",
+    "question_id": "800-2",
+    "task_type": "Information Synopsis",
+    "question": "What is the main focus of this video?",
+    "options": [
+      "A. Experience the supernatural with this magician's ability to communicate with spirits!.",
+      "B. The card trick and magic in tonight's video will fool you 99.99% of the time.",
+      "C. Witness the incredible levitation powers of this magician!.",
+      "D. Discover the secrets of time travel through this mind-bending magic performance!."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "800",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Magic Show",
+    "url": "https://www.youtube.com/watch?v=Cb91B0wZYLE",
+    "videoID": "Cb91B0wZYLE",
+    "question_id": "800-3",
+    "task_type": "Attribute Perception",
+    "question": "According to the video, which magic trick has a tutorial?",
+    "options": [
+      "A. Full circle.",
+      "B. Jack Sandwich.",
+      "C. Order from chaos.",
+      "D. Random or Ace."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "817",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Acrobatics",
+    "url": "https://www.youtube.com/watch?v=EuBhksmj0sQ",
+    "videoID": "EuBhksmj0sQ",
+    "question_id": "817-1",
+    "task_type": "Action Recognition",
+    "question": "Which acrobatic skill is featured in this video?",
+    "options": [
+      "A. Unicycle.",
+      "B. Bottle juggling.",
+      "C. Rope jumping.",
+      "D. All of the above."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "817",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Acrobatics",
+    "url": "https://www.youtube.com/watch?v=EuBhksmj0sQ",
+    "videoID": "EuBhksmj0sQ",
+    "question_id": "817-2",
+    "task_type": "Action Reasoning",
+    "question": "Which statement is true about this video?",
+    "options": [
+      "A. The costumes worn during the performance remain consistent throughout.",
+      "B. The performance includes intermittent pauses.",
+      "C. The performance is conducted during daylight hours.",
+      "D. All individuals performing in the video are male."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "817",
+    "duration": "long",
+    "domain": "Artistic Performance",
+    "sub_category": "Acrobatics",
+    "url": "https://www.youtube.com/watch?v=EuBhksmj0sQ",
+    "videoID": "EuBhksmj0sQ",
+    "question_id": "817-3",
+    "task_type": "Information Synopsis",
+    "question": "What is the video about?",
+    "options": [
+      "A. A tutorial on how to perform magic tricks.",
+      "B. An acrobatics dance show.",
+      "C. A documentary about the history of ballet.",
+      "D. A compilation of funny human videos."
+    ],
+    "answer": "B"
+  },
+  {
+    "video_id": "854",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Daily Life",
+    "url": "https://www.youtube.com/watch?v=E83XxGvEPtI",
+    "videoID": "E83XxGvEPtI",
+    "question_id": "854-1",
+    "task_type": "Information Synopsis",
+    "question": "What is the main content of the video?",
+    "options": [
+      "A. A day in the life of a college student.",
+      "B. A day in the life of a software engineer working from home.",
+      "C. A day in the life of a content creator.",
+      "D. A day in the life of a music creator."
+    ],
+    "answer": "C"
+  },
+  {
+    "video_id": "854",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Daily Life",
+    "url": "https://www.youtube.com/watch?v=E83XxGvEPtI",
+    "videoID": "E83XxGvEPtI",
+    "question_id": "854-2",
+    "task_type": "Object Reasoning",
+    "question": "What food items are common in both the hero's breakfast and lunch?",
+    "options": [
+      "A. Milk.",
+      "B. Chicken breast.",
+      "C. Bread.",
+      "D. Bacon."
+    ],
+    "answer": "A"
+  },
+  {
+    "video_id": "854",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Daily Life",
+    "url": "https://www.youtube.com/watch?v=E83XxGvEPtI",
+    "videoID": "E83XxGvEPtI",
+    "question_id": "854-3",
+    "task_type": "Action Reasoning",
+    "question": "What is the theme of the video that the male protagonist made after finishing his workout?",
+    "options": [
+      "A. Work out.",
+      "B. Daily life.",
+      "C. Science popularization.",
+      "D. Game."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "877",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Pet & Animal",
+    "url": "https://www.youtube.com/watch?v=5WIdIs3A9Ok",
+    "videoID": "5WIdIs3A9Ok",
+    "question_id": "877-1",
+    "task_type": "Action Reasoning",
+    "question": "Why is there no male jaguar near the cub?",
+    "options": [
+      "A. Male and female jaguars part after mating.",
+      "B. Male jugar is dead.",
+      "C. Female jugar brings its cub out to find food.",
+      "D. Male jugar goes out to find food."
+    ],
+    "answer": "A"
+  },
+  {
+    "video_id": "877",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Pet & Animal",
+    "url": "https://www.youtube.com/watch?v=5WIdIs3A9Ok",
+    "videoID": "5WIdIs3A9Ok",
+    "question_id": "877-2",
+    "task_type": "Action Reasoning",
+    "question": "Why do capybaras dive into water in the video?",
+    "options": [
+      "A. They need to move to other places to live.",
+      "B. They are scared.",
+      "C. They have a habit of swim.",
+      "D. They hear signals from peers."
+    ],
+    "answer": "D"
+  },
+  {
+    "video_id": "877",
+    "duration": "long",
+    "domain": "Life Record",
+    "sub_category": "Pet & Animal",
+    "url": "https://www.youtube.com/watch?v=5WIdIs3A9Ok",
+    "videoID": "5WIdIs3A9Ok",
+    "question_id": "877-3",
+    "task_type": "Information Synopsis",
+    "question": "What story does the photographers record based on the video?",
+    "options": [
+      "A. Wild scene of Africa.",
+      "B. Hunting life of jaguars.",
+      "C. Fight between animals.",
+      "D. Growing of jaguar cub."
+    ],
+    "answer": "B"
+  }
+]

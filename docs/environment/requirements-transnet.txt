@@ -1,0 +1,3 @@
+# Separate Python 3.10 environment; do not install in the main Python 3.12 environment.
+tensorflow-cpu==2.15.1
+numpy==1.26.4
