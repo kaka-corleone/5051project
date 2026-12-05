@@ -65,5 +65,8 @@
   "test_cfd_split_pipeline.py": "modules/checks/test_cfd_split_pipeline.py",
   "test_cfd_time_normalization.py": "modules/checks/test_cfd_time_normalization.py",
   "test_cfd_token_accounting.py": "modules/checks/test_cfd_token_accounting.py",
-  "test_start_throne_deepseek.py": "modules/checks/test_start_throne_deepseek.py"
+  "test_start_throne_deepseek.py": "modules/checks/test_start_throne_deepseek.py",
+  "cfd_asr.py": "modules/offline/cfd_asr.py",
+  "cfd_asr_memory.py": "modules/online/cfd_asr_memory.py",
+  "test_cfd_asr.py": "modules/checks/test_cfd_asr.py"
 }

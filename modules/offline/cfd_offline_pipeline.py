@@ -47,7 +47,7 @@ def ensure_service(root,autostart=True,timeout=300):
     log=logs/f"offline_vllm_{time.time_ns()}.log"
     args=[str(Path(sys.executable).parent/"vllm"),"serve",str(project_join(root, "models/Qwen3-VL-8B-Instruct")),
           "--served-model-name","qwen3-vl-8b","--host","127.0.0.1","--port","8000",
-          "--dtype","bfloat16","--gpu-memory-utilization","0.85","--max-model-len","32768","--max-num-seqs","1"]
+          "--dtype","bfloat16","--gpu-memory-utilization","0.85","--max-model-len","32768","--max-num-seqs","1","--mm-processor-cache-gb","0"]
     with log.open("w") as output:
         process=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)
     print("Starting local 8B:",log,flush=True)
@@ -58,7 +58,7 @@ def ensure_service(root,autostart=True,timeout=300):
         time.sleep(2)
     raise TimeoutError(f"Local service is still starting; see {log}")
 
-def run(video,root=str(project_root()),max_event_seconds=None,autostart=True):
+def run(video,root=str(project_root()),max_event_seconds=None,autostart=True,asr_enabled=False,asr_model=None):
     import fcntl
     root,video=Path(root).resolve(),Path(video).resolve()
     if not video.is_file():raise FileNotFoundError(video)
@@ -66,9 +66,9 @@ def run(video,root=str(project_root()),max_event_seconds=None,autostart=True):
     with (base/".offline_pipeline.lock").open("w") as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:raise RuntimeError("Another offline pipeline is running for this video")
-        return _run(video,root,base,max_event_seconds,autostart)
+        return _run(video,root,base,max_event_seconds,autostart,asr_enabled,asr_model)
 
-def _run(video,root,base,max_event_seconds,autostart):
+def _run(video,root,base,max_event_seconds,autostart,asr_enabled=False,asr_model=None):
     started=time.perf_counter()
     job={"video":str(video),"state":"running","stage":"segmentation",
          "max_event_seconds":max_event_seconds,"extra_event_cap":max_event_seconds is not None}
@@ -120,6 +120,12 @@ def _run(video,root,base,max_event_seconds,autostart):
             shutil.copy2(variant/name,segment_copy/name)
         job.update(stage="local_service",experiment_cache=str(experiment))
         write_json(status,job)
+        asr_result=None
+        if asr_enabled:
+            from cfd_asr import ensure_asr_cache
+            job["stage"]="asr_memory";write_json(status,job)
+            phase("asr_memory")
+            asr_result=ensure_asr_cache(video,base/"asr",asr_model)
         print("[2/4] Local 8B service",flush=True)
         phase("local_service")
         ensure_service(root,autostart=autostart)
@@ -147,6 +153,9 @@ def _run(video,root,base,max_event_seconds,autostart):
             "clip_count":len(json.loads((experiment/"clip_memory.json").read_text())),
             "max_event_seconds":max_event_seconds,"extra_event_cap":max_event_seconds is not None,
             "elapsed_seconds":time.perf_counter()-started,"stage_timings":str(experiment/"stage_timings.json")}
+        if asr_result is not None:
+            index["asr_transcript"]=asr_result["transcript_path"]
+            index["asr_audio_present"]=asr_result["audio_present"]
         write_json(experiment/"index_manifest.json",index)
         job.update(state="complete",stage="complete",elapsed_seconds=index["elapsed_seconds"],
                    index_manifest=str(experiment/"index_manifest.json"))
@@ -169,5 +178,7 @@ if __name__=="__main__":
     p.add_argument("--max-event-seconds",type=float,default=None,
                    help="Optional practical event cap, not the paper default")
     p.add_argument("--no-autostart",action="store_true")
-    a=p.parse_args();run(a.video,a.root,a.max_event_seconds,not a.no_autostart)
+    p.add_argument("--asr",action="store_true",help="Cache timestamped local ASR before visual captioning")
+    p.add_argument("--asr-model",default=None)
+    a=p.parse_args();run(a.video,a.root,a.max_event_seconds,not a.no_autostart,a.asr,a.asr_model)
 

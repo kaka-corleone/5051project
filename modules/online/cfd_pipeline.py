@@ -36,8 +36,20 @@ class Config:
     disable_thinking: bool = True
     normalize_question_times: bool = False
     require_clip_read: bool = False
+    asr_enabled: bool = False
+    asr_transcript_path: str | None = None
+    asr_max_characters: int = 12000
+    asr_global_windows: int = 6
 
     def __post_init__(self):
+        if type(self.asr_enabled) is not bool:
+            raise ValueError("asr_enabled must be boolean")
+        if self.asr_enabled and (not isinstance(self.asr_transcript_path, str) or not self.asr_transcript_path):
+            raise ValueError("asr_transcript_path is required when ASR is enabled")
+        if type(self.asr_max_characters) is not int or self.asr_max_characters < 512:
+            raise ValueError("asr_max_characters must be an integer >=512")
+        if type(self.asr_global_windows) is not int or self.asr_global_windows < 0:
+            raise ValueError("asr_global_windows must be a nonnegative integer")
         if type(self.require_clip_read) is not bool:
             raise ValueError("require_clip_read must be boolean")
         for name in ("max_iterations", "frames_per_event", "working_memory_frames", "max_output_tokens"):
@@ -218,6 +230,10 @@ class CFDPipeline:
         self.cache_dir, self.prompt_dir = Path(cache_dir), Path(prompt_dir)
         self.output_dir = Path(output_dir)
         self.config = config or Config()
+        self.asr_memory = None
+        if self.config.asr_enabled:
+            from cfd_asr_memory import ASRMemory
+            self.asr_memory = ASRMemory(self.config.asr_transcript_path, self.video_path)
         self.frame_extractor, self.progress = frame_extractor, progress
         self.events = self._load("events_original_prompt", "event_*.json")
         self.clips = self._load("clips_original_prompt", "clip_*.json")
@@ -264,6 +280,15 @@ class CFDPipeline:
         return "\n\n".join(blocks)
 
     def _call(self, role, prompt, state, frames=()):
+        if self.asr_memory is not None:
+            tick = time.perf_counter()
+            selected = () if role.startswith("localization") else state.get("explored_event_ids", ())
+            evidence = self.asr_memory.context(
+                state.get("asr_query", ""), self.events, selected,
+                self.config.asr_max_characters, self.config.asr_global_windows)
+            prompt += evidence.pop("block")
+            state["trace"].append({"role": "asr_evidence", "target_role": role,
+                "seconds": time.perf_counter() - tick, **evidence})
         content = []
         for frame in frames:
             content.extend([
@@ -508,6 +533,10 @@ class CFDPipeline:
                  "explored_event_ids":[], "iterations":0, "clip_memory_reads":[],
                  "answer_attempt_count":0, "consecutive_uncertain_answers":0,
                  "uncertain_answer_count":0, "answer_validation_retry_count":0, "answer_field_filter_count":0}
+        if self.asr_memory is not None:
+            state["asr_query"] = normalized_question
+            state["asr_source"] = {"path": str(self.asr_memory.path), "sha256": self.asr_memory.sha256,
+                "audio_present": self.asr_memory.data["audio_present"], "human_verified": False}
         bank,tried = {},set()
         frames = deque(maxlen=self.config.working_memory_frames)
         started = time.perf_counter()

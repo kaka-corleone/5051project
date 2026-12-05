@@ -58,6 +58,12 @@ def run(out,resume=False):
  monitor=RunMonitor(monitor_dir,1).start();started=time.perf_counter();all_attempts=json.loads((out/'all_caption_attempts.json').read_text()) if resume else [];counts={};selections={};state={'state':'running'}
  def status(stage,**kw):write_json(out/'status.json',dict(state='running',stage=stage,elapsed_seconds=time.perf_counter()-started,**kw))
  try:
+  asr_result=None
+  if cfg.get('asr_enabled',False):
+   from cfd_asr import ensure_asr_cache
+   status('asr_memory')
+   with monitor.span('asr_memory'):
+    asr_result=ensure_asr_cache(video,out/'asr',cfg.get('asr_model_path'))
   if not resume:
    status('segmentation')
    with monitor.span('segmentation'):
@@ -171,6 +177,9 @@ def run(out,resume=False):
     values=json.loads((index/(k+'_memory.json')).read_text());validate_partition(values,duration)
     assert all(r['frame_timestamps']==sorted(r['frame_timestamps']) and all(r['start_seconds']<=t<r['end_seconds'] for t in r['frame_timestamps']) for r in values)
    exported={'video':str(video),'cache_dir':str(index),'event_memory':str(index/'event_memory.json'),'clip_memory':str(index/'clip_memory.json'),'event_count':counts['event'],'clip_count':counts['clip'],'segmentation':str(cache/'segmentation'),'sampling_method':'ktv_dinov2_kmeans','online_fallback':False,'qa_executed':False,'elapsed_seconds':time.perf_counter()-started,'config_fingerprint':fingerprint}
+   if asr_result is not None:
+    exported['asr_transcript']=asr_result['transcript_path']
+    exported['asr_audio_present']=asr_result['audio_present']
    write_json(index/'index_manifest.json',exported);write_json(out/'offline_index.json',exported)
   state={'state':'complete','stage':'complete','counts':counts,'index_dir':str(index),'elapsed_seconds':time.perf_counter()-started}
  except Exception as exc:
