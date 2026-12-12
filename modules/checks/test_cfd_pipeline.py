@@ -142,6 +142,131 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(result["answer"]["Confidence"])
         self.assertEqual(result["frames_extracted"],0)
 
+
+    def test_carried_frames_reach_localization_and_enriched_answer(self):
+        sequence=[answer(),{"event_id":0},answer(),route(True),answer(),
+                  {"event_id":1},answer(True)]
+        p,c=self.make_pipeline(sequence,count=3)
+        record=p.run("Question?",{"A":"One","B":"Two"})
+        # Match the actual timestamp/image message blocks, not only counters.
+        visual=c.requests[4]["messages"][-1]["content"][:-1]
+        self.assertEqual(len(visual),16)
+        for index in (5,6):
+            self.assertEqual(c.requests[index]["messages"][-1]["content"][:-1],visual)
+        self.assertTrue(all(not any(x["type"]=="image_url" for x in req["messages"][-1]["content"])
+                            for req in c.requests[:4]))
+        self.assertEqual(record["termination"],"clip_confident")
+        self.assertEqual(record["frames_extracted"],8)
+        self.assertEqual(record["frames_submitted"],24)
+        self.assertEqual(c.outputs,[])
+        self.assertNotIn("_visual_working_memory",record)
+        self.assertNotIn("data:image",p.last_output.read_text())
+
+    def test_router_no_removes_carried_frames_from_next_iteration(self):
+        sequence=[answer(),{"event_id":0},answer(),route(True),answer(),
+                  {"event_id":1},answer(),route(False),{"event_id":2},answer(True)]
+        p,c=self.make_pipeline(sequence,count=4)
+        record=p.run("Question?",{"A":"One","B":"Two"})
+        loc=[t for t in record["trace"] if t["role"]=="localization" and "frame_timestamps" in t]
+        clips=[t for t in record["trace"] if t["role"]=="clip_answer"]
+        self.assertEqual([len(t["frame_timestamps"]) for t in loc],[0,8,0])
+        self.assertEqual([len(t["frame_timestamps"]) for t in clips],[0,8,0])
+        self.assertEqual(record["frames_extracted"],8)
+        self.assertEqual(record["frames_submitted"],24)
+        self.assertEqual(c.outputs,[])
+
+    def test_localization_retry_reuses_carried_frames_without_decoding(self):
+        sequence=[answer(),{"event_id":0},answer(),route(True),answer(),
+                  {"event_id":0},{"event_id":1},answer(True)]
+        p,c=self.make_pipeline(sequence,count=3)
+        record=p.run("Question?",{"A":"One","B":"Two"})
+        loc=[t for t in record["trace"] if t["role"]=="localization" and "frame_timestamps" in t]
+        self.assertEqual([len(t["frame_timestamps"]) for t in loc],[0,8,8])
+        self.assertEqual(record["explored_event_ids"],[0,1])
+        self.assertEqual(record["frames_extracted"],8)
+        self.assertEqual(record["frames_submitted"],32)
+        self.assertEqual(c.outputs,[])
+
+    def test_carried_frames_do_not_leak_to_a_later_query(self):
+        sequence=[answer(),answer(),route(True),answer(True),answer(True)]
+        p,c=self.make_pipeline(sequence)
+        first=p.run("First?",{"A":"One","B":"Two"})
+        second=p.run("Second?",{"A":"One","B":"Two"})
+        self.assertEqual(first["frames_submitted"],8)
+        self.assertEqual(second["frames_submitted"],0)
+        self.assertFalse(any(x["type"]=="image_url" for x in c.requests[-1]["messages"][-1]["content"]))
+        for record in (first,second):
+            self.assertNotIn("_visual_working_memory",record)
+        self.assertNotIn("data:image",p.last_output.read_text())
+
+    def test_failed_query_does_not_serialize_carried_image_data(self):
+        sequence=[answer(),{"event_id":0},answer(),route(True),answer(),"[]"]
+        p,c=self.make_pipeline(sequence,count=3)
+        with self.assertRaises(ValueError):
+            p.run("Question?",{"A":"One","B":"Two"})
+        self.assertEqual(p.last_record["frames_extracted"],8)
+        self.assertIsNotNone(p.last_record["error"])
+        self.assertNotIn("_visual_working_memory",p.last_record)
+        self.assertNotIn("data:image",p.last_output.read_text())
+        c.outputs=[answer(True)]
+        self.assertEqual(p.run("Next?",{"A":"One","B":"Two"})["frames_submitted"],0)
+
+
+    def test_default_ID_protocol_resolves_sparse_ID_without_rounding(self):
+        p,c=self.make_pipeline([{"event_id":42,"Reason":"selected"}],count=3)
+        p.events[0]["event_id"]=7
+        p.events[1].update(event_id=42,start_seconds=100.123456789,end_seconds=200.987654321)
+        p.events[2]["event_id"]=99
+        state={"trace":[],"frames_submitted":0}
+        event=p._localize("Which event?",{7},{},state)
+        self.assertEqual(p.config.localization_protocol,"event_id")
+        self.assertEqual(event["event_id"],42)
+        self.assertEqual(state["trace"][-1]["resolved_time_period"],[100.123456789,200.987654321])
+        self.assertEqual(state["trace"][-1]["candidate_event_ids"],[42,99])
+        self.assertEqual(state["trace"][-1]["selection_protocol"],"event_id")
+
+    def test_default_ID_protocol_rejects_timestamp_even_if_legal(self):
+        p,c=self.make_pipeline([{"Time Period":[[100,200]],"Reason":"time"},
+                               {"event_id":1,"Reason":"ID"}],count=3)
+        state={"trace":[],"frames_submitted":0}
+        event=p._localize("Question?",{0},{},state)
+        self.assertEqual(event["event_id"],1)
+        self.assertEqual(len(c.requests),2)
+        self.assertEqual(sum(t["role"]=="localization_selection_rejected" for t in state["trace"]),1)
+
+    def test_conflicting_time_field_is_not_used_to_repair_ID(self):
+        p,c=self.make_pipeline([{"event_id":0,"Time Period":[[100,200]],"Reason":"choose event1"},
+                               {"event_id":1,"Reason":"corrected"}],count=3)
+        state={"trace":[],"frames_submitted":0}
+        self.assertEqual(p._localize("Question?",{0},{},state)["event_id"],1)
+        self.assertEqual(len(c.requests),2)
+        self.assertEqual(state["trace"][1]["returned_selection"]["event_id"],0)
+
+    def test_two_illegal_IDs_do_not_retrieve_any_event(self):
+        p,c=self.make_pipeline([{"event_id":0,"Reason":"choose event1 instead"},
+                               {"event_id":0,"Reason":"choose event2 instead"}],count=3)
+        state={"trace":[],"frames_submitted":0}
+        self.assertIsNone(p._localize("Question?",{0},{},state))
+        self.assertEqual(len(c.requests),2)
+        self.assertFalse(any("resolved_event_id" in t for t in state["trace"]))
+
+    def test_selected_ID_reads_only_its_clip_memory(self):
+        p,c=self.make_pipeline([answer(),{"event_id":42,"Reason":"selected"},answer(True)],count=3)
+        p.events[0]["event_id"]=7;p.events[1]["event_id"]=42;p.events[2]["event_id"]=99
+        record=p.run("Which action happened?",{"A":"One","B":"Two"})
+        self.assertEqual(record["explored_event_ids"],[42])
+        self.assertEqual(record["clip_memory_reads"][0]["clip_intervals"],[[100,200]])
+        self.assertIn("cached evidence 1",c.requests[2]["messages"][-1]["content"][-1]["text"])
+        self.assertEqual(record["config"]["localization_protocol"],"event_id")
+
+    def test_ID_protocol_configuration_and_optional_reason(self):
+        for invalid in [None,True,0,"unknown"]:
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):Config(localization_protocol=invalid)
+        p,c=self.make_pipeline([{"event_id":1,"Reason":17},{"event_id":1}],count=3)
+        self.assertEqual(p._localize("Question?",{0},{},{"trace":[],"frames_submitted":0})["event_id"],1)
+        self.assertEqual(len(c.requests),2)
+
     def test_fifo_capacity_and_cumulative_enrichment(self):
         sequence=[answer()]
         for i in range(3):
@@ -154,7 +279,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["frames_extracted"],24)
         visual_counts=[len(t["frame_timestamps"]) for t in result["trace"] if t["role"]=="visual_answer"]
         self.assertEqual(visual_counts,[8,16,16])
-        self.assertEqual(result["frames_submitted"],56)
+        clip_counts=[len(t["frame_timestamps"]) for t in result["trace"] if t["role"]=="clip_answer"]
+        self.assertEqual(clip_counts,[0,8,16])
+        self.assertEqual(result["frames_submitted"],88)
         final_content=c.requests[-1]["messages"][0]["content"]
         self.assertEqual(final_content[-1]["text"].count("More details:"),3)
         timestamps=[t for t in result["trace"] if t["role"]=="visual_answer"][-1]["frame_timestamps"]
@@ -165,7 +292,8 @@ class PipelineTests(unittest.TestCase):
                   answer(),route(False),answer(True)]
         p,c=self.make_pipeline(sequence,count=2)
         result=p.run("Question?",{"A":"One","B":"Two"})
-        self.assertEqual(result["frames_submitted"],8)
+        # The second clip pass sees the first eight images before router NO.
+        self.assertEqual(result["frames_submitted"],16)
         self.assertEqual(result["trace"][-1]["frame_timestamps"],[])
 
     def test_iteration_budget(self):
@@ -181,7 +309,7 @@ class PipelineTests(unittest.TestCase):
     def test_original_localization_and_router_templates(self):
         p,c=self.make_pipeline([answer(),{"Time Period":[[100,200]]},
                                answer(),route(False),answer(True)],count=2,
-                              config=Config(max_iterations=1))
+                              config=Config(max_iterations=1,localization_protocol="time_period"))
         p.localization_path.write_text(
             "{video length}\n{Current Memory List (Time Period + Content Description)}\n"
             "{Question and Options}\n{Already Searched Time Periods}")
@@ -242,9 +370,42 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(len(c.requests),2)
 
     def test_explored_interval_retried_then_exact_allowed_interval(self):
-        p,c=self.make_pipeline([{"Time Period":[[0,100]]},{"Time Period":[[100,200]]}],count=3)
+        p,c=self.make_pipeline([{"Time Period":[[0,100]]},{"Time Period":[[100,200]]}],count=3,config=Config(localization_protocol="time_period"))
         self.assertEqual(p._localize("Question?",{0},{},{"trace":[],"frames_submitted":0})["event_id"],1)
         self.assertEqual(len(c.requests),2)
+
+    def test_flat_single_interval_selects_exact_event_without_retry(self):
+        p,c=self.make_pipeline([answer(),{"Time Period":[100,200],"Reason":"selected"},answer(True)],count=2,config=Config(localization_protocol="time_period"))
+        record=p.run("Question?",{"A":"One","B":"Two"})
+        self.assertEqual(record["explored_event_ids"],[1])
+        self.assertEqual(len(c.requests),3)
+        normalized=[t for t in record["trace"] if t["role"]=="localization_interval_normalized"]
+        self.assertEqual(normalized[0]["original_period"],[100,200])
+        self.assertEqual(normalized[0]["normalized_periods"],[[100,200]])
+        self.assertFalse(normalized[0]["semantic_selection_changed"])
+        raw=next(t for t in record["trace"] if t["role"]=="localization")
+        self.assertEqual(json.loads(raw["raw_output"])["Time Period"],[100,200])
+        self.assertFalse(any(t["role"]=="localization_selection_rejected" for t in record["trace"]))
+
+    def test_flat_interval_still_rejects_explored_arbitrary_and_nonfinite_values(self):
+        for invalid in ([0,100],[101,199],[200,100],[True,200],
+                        [float("nan"),200],[100,float("inf")],["100",200],[100,200,300]):
+            with self.subTest(invalid=invalid):
+                p,c=self.make_pipeline([{"Time Period":invalid},{"Time Period":[100,200]}],count=3,config=Config(localization_protocol="time_period"))
+                state={"trace":[],"frames_submitted":0}
+                event=p._localize("Question?",{0},{},state)
+                self.assertEqual(event["event_id"],1)
+                self.assertEqual(len(c.requests),2)
+                self.assertEqual(sum(t["role"]=="localization_selection_rejected" for t in state["trace"]),1)
+                self.assertEqual(sum(t["role"]=="localization_interval_normalized" for t in state["trace"]),1)
+
+    def test_multiple_intervals_remain_rejected_without_arbitrary_selection(self):
+        invalid={"Time Period":[[0,100],[100,200]]}
+        p,c=self.make_pipeline([invalid,invalid],count=3,config=Config(localization_protocol="time_period"))
+        state={"trace":[],"frames_submitted":0}
+        self.assertIsNone(p._localize("Question?",set(),{},state))
+        self.assertEqual(len(c.requests),2)
+        self.assertFalse(any(t["role"]=="localization_interval_normalized" for t in state["trace"]))
 
     def test_no_candidates_or_only_one_need_no_api(self):
         p,c=self.make_pipeline([],count=2)
@@ -326,6 +487,37 @@ class OriginalAnswerInstallTests(unittest.TestCase):
         self.assertEqual(len(client.requests), 4)
         self.assertEqual(record['frames_submitted'], 8)
         self.assertTrue(record['clip_memory_reads'])
+
+
+    def test_original_answer_adapter_preserves_carried_visual_memory(self):
+        self.base,_=PipelineTests.make_pipeline(self,[],count=3)
+        cls=self.install_for("carried_memory")
+        sequence=[answer(),{"event_id":0},answer(),route(True),answer(),
+                  {"event_id":1},answer(True)]
+        p,c=self.pipeline_for(cls,sequence,"carried_results")
+        record=p.run("Question?",{"A":"One","B":"Two"})
+        self.assertEqual(record["termination"],"clip_confident")
+        self.assertEqual(record["frames_extracted"],8)
+        self.assertEqual(record["frames_submitted"],24)
+        for index in (5,6):
+            self.assertEqual(c.requests[index]["messages"][-1]["content"][:-1],
+                             c.requests[4]["messages"][-1]["content"][:-1])
+        self.assertNotIn("Evidence sufficiency guard",c.requests[6]["messages"][-1]["content"][-1]["text"])
+
+
+    def test_original_adapter_uses_ID_output_without_mutating_snapshot(self):
+        self.base,_=PipelineTests.make_pipeline(self,[],count=3)
+        cls=self.install_for("ID_protocol")
+        snapshot=self.base.cache_dir/"ID_protocol/prompt/localization_prompt_original.txt"
+        before=snapshot.read_bytes()
+        p,c=self.pipeline_for(cls,[answer(),{"event_id":1,"Reason":"selected"},answer(True)],"ID_result")
+        record=p.run("What object is visible?",{"A":"One","B":"Two"})
+        prompt=c.requests[1]["messages"][-1]["content"][-1]["text"]
+        self.assertIn('"event_id":',prompt)
+        self.assertNotIn('"Time Period": list containing',prompt)
+        self.assertEqual(snapshot.read_bytes(),before)
+        self.assertEqual(record["prompt_sources"]["localization"],"event_id_protocol_adaptation")
+        self.assertNotEqual(record["prompt_sha256"]["localization"],record["localization_template_source_sha256"])
 
 if __name__=="__main__":
     unittest.main()

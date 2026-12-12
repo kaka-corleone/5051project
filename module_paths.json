@@ -68,5 +68,10 @@
   "test_start_throne_deepseek.py": "modules/checks/test_start_throne_deepseek.py",
   "cfd_asr.py": "modules/offline/cfd_asr.py",
   "cfd_asr_memory.py": "modules/online/cfd_asr_memory.py",
-  "test_cfd_asr.py": "modules/checks/test_cfd_asr.py"
+  "test_cfd_asr.py": "modules/checks/test_cfd_asr.py",
+  "cfd_frame_router.py": "modules/online/cfd_frame_router.py",
+  "cfd_frame_router_unique.py": "modules/online/cfd_frame_router_unique.py",
+  "cfd_frame_router_demo.py": "modules/online/cfd_frame_router_demo.py",
+  "test_cfd_frame_router_unique.py": "modules/checks/test_cfd_frame_router_unique.py",
+  "test_cfd_frame_router_demo.py": "modules/checks/test_cfd_frame_router_demo.py"
 }

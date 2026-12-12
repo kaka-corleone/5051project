@@ -40,8 +40,11 @@ class Config:
     asr_transcript_path: str | None = None
     asr_max_characters: int = 12000
     asr_global_windows: int = 6
+    localization_protocol: str = "event_id"
 
     def __post_init__(self):
+        if self.localization_protocol not in ("event_id", "time_period"):
+            raise ValueError("localization_protocol must be event_id or time_period")
         if type(self.asr_enabled) is not bool:
             raise ValueError("asr_enabled must be boolean")
         if self.asr_enabled and (not isinstance(self.asr_transcript_path, str) or not self.asr_transcript_path):
@@ -159,6 +162,22 @@ Current memory:
 {memory}
 Unexplored events:
 {candidates}"""
+
+
+LOCALIZATION_ID_OUTPUT = """Output a strictly standardized JSON dictionary:
+"event_id": the integer event_id of one listed candidate.
+"Reason": justification for selecting that event.
+Copy an event_id from the listed candidates. The program resolves its exact time period.
+Do not output a Time Period field or generate timestamps."""
+
+def localization_template_for_protocol(template, protocol):
+    """Preserve the localization task; replace the paper's timestamp output footer."""
+    if protocol == "time_period":
+        return template
+    marker = "Output in a strictly standardized dictionary with two key-value pairs:"
+    task, separator, _ = template.partition(marker)
+    return task + LOCALIZATION_ID_OUTPUT if separator else template + "\n" + LOCALIZATION_ID_OUTPUT
+
 
 ROUTER_DEFAULT = """Decide whether a few images from this event could resolve the
 missing evidence. Choose YES for local perceptual details: colors, clothing,
@@ -420,13 +439,17 @@ class CFDPipeline:
             return None
         if len(candidates) == 1:
             state["trace"].append({"role": "localization", "event_id": candidates[0]["event_id"],
-                                   "method": "only_remaining_event", "candidate_event_ids": allowed_ids})
+                                   "method": "only_remaining_event", "candidate_event_ids": allowed_ids,
+                                   "selection_protocol": self.config.localization_protocol,
+                                   "resolved_event_id": candidates[0]["event_id"],
+                                   "resolved_time_period": [candidates[0]["start_seconds"], candidates[0]["end_seconds"]]})
             return candidates[0]
         candidate_text = "\n".join(
             f"event_id={e['event_id']} [{e['start_seconds']}, {e['end_seconds']}] {e['caption']}"
             for e in candidates)
+        template = localization_template_for_protocol(self.localization_template, self.config.localization_protocol)
         if self.localization_path.exists():
-            prompt = fill_template(self.localization_template, {
+            prompt = fill_template(template, {
                 "{video length}": self.duration, self.memory_placeholder: candidate_text,
                 self.question_placeholder: question, "{Already Searched Time Periods}": str([
                     [e["start_seconds"],e["end_seconds"]] for e in self.events if e["event_id"] in tried])})
@@ -435,20 +458,35 @@ class CFDPipeline:
             # still sees the complete cumulative memory through _answer().
             retrieval_context = ("Previous evidence gap: " + state.get("retrieval_gap", "Not specified") +
                                  "\nAlready explored event IDs (not selectable): " + json.dumps(sorted(tried)))
-            prompt = fill_template(self.localization_template, {
+            prompt = fill_template(template, {
                 "{question}": question, "{memory}": retrieval_context, "{candidates}": candidate_text})
         prompt += ("\nCandidate constraint: select exactly one of the listed candidates. "
                    "Allowed integer event IDs: " + json.dumps(allowed_ids) +
-                   ". Do not select an explored or unlisted event. If returning Time Period, "
-                   "copy exactly one candidate interval; do not invent a new interval.")
+                   ". Do not select an explored or unlisted event.")
+        if self.config.localization_protocol == "event_id":
+            prompt += " Return event_id and Reason only; the program looks up the exact interval."
+        else:
+            prompt += " If returning Time Period, copy exactly one candidate interval; do not invent a new interval."
 
         def match_candidate(result):
+            flat_period = None
+            if self.config.localization_protocol == "event_id":
+                if "event_id" not in result or set(result) - {"event_id", "Reason"}:
+                    raise ValueError("Localization requires event_id; timestamp or extra fields are not accepted")
+                if "Reason" in result and not isinstance(result["Reason"], str):
+                    raise ValueError("Localization Reason must be a string")
             if "event_id" in result:
                 if type(result["event_id"]) is not int:
                     raise ValueError("event_id must be an integer")
                 matches = [e for e in candidates if e["event_id"] == result["event_id"]]
             else:
                 periods = result.get("Time Period")
+                # Both spellings denote one interval. Preserve the exact endpoints
+                # and retain the ordinary finite/candidate/unexplored checks.
+                if (isinstance(periods, (list, tuple)) and len(periods) == 2
+                        and all(type(t) in (int, float) and math.isfinite(t) for t in periods)):
+                    flat_period = list(periods)
+                    periods = [periods]
                 if not isinstance(periods, (list, tuple)) or len(periods) != 1:
                     raise ValueError("Localization must select exactly one interval")
                 pair = periods[0]
@@ -460,13 +498,24 @@ class CFDPipeline:
                            and abs(e["end_seconds"]-pair[1]) <= .1]
             if len(matches) != 1:
                 raise ValueError("Localization selected an invalid or already explored event")
+            if flat_period is not None:
+                state["trace"].append({"role": "localization_interval_normalized",
+                    "original_period": flat_period, "normalized_periods": [flat_period],
+                    "event_id": matches[0]["event_id"], "semantic_selection_changed": False,
+                    "additional_API_call": False})
             return matches[0]
 
         for attempt in range(2):
-            result = self._call("localization", prompt, state)
-            state["trace"][-1].update(localization_attempt=attempt+1, candidate_event_ids=allowed_ids)
+            result = self._call("localization", prompt, state,
+                                list(state.get("_visual_working_memory", ())))
+            call_trace = state["trace"][-1]
+            call_trace.update(localization_attempt=attempt+1, candidate_event_ids=allowed_ids,
+                              selection_protocol=self.config.localization_protocol)
             try:
-                return match_candidate(result)
+                event = match_candidate(result)
+                call_trace.update(resolved_event_id=event["event_id"],
+                                  resolved_time_period=[event["start_seconds"], event["end_seconds"]])
+                return event
             except ValueError as exc:
                 state["trace"].append({"role": "localization_selection_rejected", "attempt": attempt+1,
                     "candidate_event_ids": allowed_ids, "returned_selection": result,
@@ -539,6 +588,9 @@ class CFDPipeline:
                 "audio_present": self.asr_memory.data["audio_present"], "human_verified": False}
         bank,tried = {},set()
         frames = deque(maxlen=self.config.working_memory_frames)
+        # Algorithm 1 carries the same FIFO W into later localization and answers.
+        # Keep this query-local reference private; never serialize encoded images.
+        state["_visual_working_memory"] = frames
         started = time.perf_counter()
         result,error,termination = None,None,None
         try:
@@ -570,7 +622,7 @@ class CFDPipeline:
                         raise ValueError(f"Missing clip memory for event {event['event_id']}")
                     bank[event["event_id"]] = details
                     state["clip_memory_reads"].append({"event_id":event["event_id"],"clip_count":len(details),"clip_intervals":[[c["start_seconds"],c["end_seconds"]] for c in details]})
-                    result = self._answer("clip_answer",question_text,options,bank,(),state)
+                    result = self._answer("clip_answer",question_text,options,bank,list(frames),state)
                     self._record_answer_state(result,state,"clip_answer")
                     if result["Confidence"]:
                         termination="clip_confident"
@@ -603,14 +655,20 @@ class CFDPipeline:
                    else "API/runtime failure; inspect the exception locally."}
             raise
         finally:
-            record={"question":question,"time_conversions":time_conversions,"model_question_text":question_text,"options":options,"video":str(self.video_path),"model":self.model,
+            state.pop("_visual_working_memory", None)
+            record={"visual_working_memory_policy":"fifo_to_localization_and_clip_answers_v1",
+                "question":question,"time_conversions":time_conversions,"model_question_text":question_text,"options":options,"video":str(self.video_path),"model":self.model,
                 "config":asdict(self.config),"answer":result,"termination":termination,"error":error,
                 **state,"elapsed_seconds":time.perf_counter()-started,
                 "prompt_sources":{"answer":"user_provided_original",
-                    "localization":"user_provided_original" if self.localization_path.exists() else "implementation_paraphrase",
+                    "localization":("event_id_protocol_adaptation" if self.config.localization_protocol == "event_id" else
+                        "user_provided_original" if self.localization_path.exists() else "implementation_paraphrase"),
                     "router":"user_provided_original" if self.router_path.exists() else "implementation_paraphrase"},
+                "localization_template_source_sha256":hashlib.sha256(self.localization_template.encode()).hexdigest(),
                 "prompt_sha256":{k:hashlib.sha256(v.encode()).hexdigest() for k,v in {
-                    "answer":self.answer_template,"localization":self.localization_template,"router":self.router_template}.items()}}
+                    "answer":self.answer_template,
+                    "localization":localization_template_for_protocol(self.localization_template, self.config.localization_protocol),
+                    "router":self.router_template}.items()}}
             self.output_dir.mkdir(parents=True,exist_ok=True)
             path=self.output_dir/f"query_{time.time_ns()}_{uuid.uuid4().hex[:8]}.json"
             path.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding="utf-8")

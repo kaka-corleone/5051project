@@ -1,6 +1,6 @@
 # CFD 复现项目：使用与交接说明
 
-最后核对：2026-12-06（本次更新可选ASR）。本文针对服务器实际代码编写。
+最后核对：2026-12-12（本次更新可选FR）。本文针对服务器实际代码编写。
 
 新对话接续工作先读 [交接摘要与下一步](docs/HANDOFF.md)。
 
@@ -458,3 +458,16 @@ python run.py cfd_asr path/to/video.mp4 --cache-dir outputs/my_run/asr
 配置、模型来源、字符预算与已知限制见 [ASR使用说明](docs/ASR.md)。本次发布的演示笔记本只保留四步流程，无执行输出或依赖历史outputs的快捷单元格。
 
 原十视频30题回归中，无ASR22/30、有ASR23/30；自信且正确14→22，自信误答4→5，兜底12→3。平均在线耗时9.26→2.87秒，总token2,515,008→892,053；一次性ASR准备另需630.66秒。原五视频本轮仍9/15对9/15。这些是已见样本的一次回归，不是泛化或人工核实的证据准确率。详见 [对照记录与配对数据](docs/experiments/ASR_REGRESSION_20261206.md)。
+
+
+## 可选 FrameRouter：按唯一帧分配预算
+
+在 [CFD_demo.ipynb](CFD_demo.ipynb) 配置格设置 `USE_FR=True`，默认关闭，可与 `USE_ASR` 组合使用。FR按问题分配4／8／16个唯一画面额度；同一帧重复携带不扣额度，但仍计API输入费用。不强制回看，保留每事件8帧、FIFO16和最多5轮检索。
+
+`FR_QUESTIONS=None`时单题使用中档8帧；提供包含当前题目的多题列表后，按全批排名分配预算，平均为8帧。每项包含 `question_id`、`question`、`options`。打分会调用在线API；评分、配额与问答用量均保存在本次QA目录。详见[FR说明](docs/FRAME_ROUTER.md)。
+
+100视频300题的一次共享前缀对照中，KTV／KTV+ASR／KTV+FR／KTV+ASR+FR分别答对193／208／191／208题。FR减少图片提交，但未证明总体准确率或时间费用优势。Demo继续沿用DeepSeek客户端，实验成绩来自独立Qwen API配置。
+
+代码同步包含视觉工作记忆W跨轮传递及event_id定位校验；旧时间输出协议可通过 `Config(localization_protocol="time_period")` 使用。
+
+提交仅包含正式Demo、源码、Python回归测试和必要文档，不包含实验笔记本、结果、视频或权重。
