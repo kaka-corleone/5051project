@@ -1,0 +1,198 @@
+\documentclass{article}
+\usepackage[final]{neurips_2024}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{00685C}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Speech Retrieval and Visual Search Budgets in Video Question Answering}}
+\makeatletter
+\renewcommand{\@noticestring}{Natural Language Processing, Fall 2026. Course project report, CUHK-Shenzhen.}
+\makeatother
+\input{team}
+\input{main_rows}
+\title{Speech Retrieval and Visual Search Budgets\\in Video Question Answering}
+\author{\teamname \\ The Chinese University of Hong Kong, Shenzhen}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Long-video question answering systems often rely on cached captions to decide when to retrieve frames. When captions omit a crucial detail, the dialogue may supply it. We study how retrieving time-aligned speech affects the decision to revisit a video and how a per-question frame budget affects the cost of a revisit. In a single paired run on 300 questions from 100 Video-MME videos, speech retrieval increased accuracy from 64.33\% to 69.33\% and reduced the number of questions that triggered a visual revisit from 120 to 72. On the 270 questions from videos unused during development, the gain was 4.07 percentage points, with a 95\% bootstrap interval spanning zero. With speech available, the model retrieved frames for the same 72 questions under both budget settings. Capping the number of distinct frames reduced image submissions by 20.13\% while preserving aggregate accuracy, yet total token use rose by 1.56\%. These results highlight the distinction between the visual evidence a system retrieves and the cost of processing it across multiple calls.
+\end{abstract}
+
+\section{Introduction}
+A video caption can describe a scene in detail and still omit the evidence needed to answer a question. Consider a Video-MME example \citep{mme} in which a designer sits at her computer. Asked what she usually does at her desk, the model infers from descriptions of the keyboard and on-screen graphics that she works on designs. In the audio, she explains that she reads email. Given access to the transcript, the model answers correctly. Neither prediction requires a new frame.
+
+This example illustrates a challenge for long-video question answering (QA) systems that retrieve frames on demand \citep{cfd}. When captions leave several answers plausible, the system must decide which source of evidence to consult next. Speech can resolve ambiguities about a person's intentions or routines. For questions about a visual attribute or a fleeting scoreboard reading, relying on dialogue may instead lead the model to stop before inspecting the relevant frames.
+
+Even when a system retrieves frames selectively, its inference cost depends on how it reuses them. A frame retrieved once may appear in several successive prompts. Limiting the number of distinct frames therefore leaves open how many images and tokens the model ultimately processes.
+
+We study when to retrieve frames and how many to retrieve in a QA pipeline with a fixed visual index. Our contributions are twofold.
+\begin{itemize}
+\item We trace how speech retrieval changes both answer correctness and the decision to revisit the video for each question. We report separate results for videos outside the development set.
+\item We evaluate adaptive frame budgets by tracking distinct frames, repeated image submissions and total token use across all calls for each question.
+\end{itemize}
+\noindent\href{https://cfd-watch-less-5051.middlecurl3.chatgpt.site}{Interactive evidence replay and question explorer}
+\quad$\cdot$\quad \href{https://video-mme.github.io/}{Video-MME benchmark}
+\clearpage
+
+\section{Related work}
+\paragraph{Long-video search}
+VideoAgent iteratively selects observations to answer a question \citep{videoagent}. Caption-once, Frames-on-Demand (CFD) \citep{cfd} first searches cached event and clip descriptions, then selectively retrieves frames for visual verification. We adopt this coarse-to-fine search. Since CFD reports Video-MME results without subtitles and our speech index makes dialogue searchable, we compare configurations within our own implementation.
+
+\paragraph{Speech as evidence}
+Video-RAG \citep{rag} converts auxiliary signals, including speech, into text for video QA. In an iterative search, a transcript can influence both the answer and the next retrieval decision. We examine how often the model revisits the video when it can first consult the transcript.
+
+\paragraph{Frame allocation}
+KTV \citep{ktv} combines keyframe selection with visual token pruning. We use its clustering step to select frames for offline captioning. At inference time, we adapt FrameRouter \citep{fr}, which varies the frame budget across questions while fixing the batch average. We apply this budget to distinct frames retrieved across successive rounds of visual search.
+
+\section{Task and method}
+Given a video, a question and four candidate answers, the system predicts the letter of the correct option. Figure~\ref{fig:pipe} illustrates how speech retrieval and frame allocation enter the search process.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{pipeline.pdf}
+\caption{Offline indexing and online search. All four configurations share a visual index. Automatic speech recognition (ASR) provides a searchable transcript. FrameRouter (FR) limits the number of distinct frames per question. Once the budget is exhausted, search can continue using text and retained frames.}
+\label{fig:pipe}
+\end{figure}
+
+\paragraph{Visual indexing}
+We detect shot boundaries with TransNet V2 \citep{shot} and merge short segments into events with a target duration of 60 seconds and a maximum of 120 seconds. In parallel, we divide the video into 30-second clips. We sample one frame per second and cluster DINOv2 features \citep{dino} with $k$-means. We select up to eight representative frames per clip and $8\lceil d/30\rceil$ per event of duration $d$ seconds, subject to the number of distinct features. We use a local Qwen3-VL-8B-Instruct model \citep{qwen} to caption both events and clips.
+
+\paragraph{Speech retrieval}
+We transcribe each video once with faster-whisper large-v3 \citep{whisper} and assign each segment to a 30-second window by its start time. We rank windows against the question using a BM25-style score, retain up to six windows with positive scores and add neighboring windows for a total of at most twelve. Subsequent calls prioritize speech overlapping the most recently selected event. We deduplicate segments by ID and limit the transcript to 12,000 characters per call.
+\clearpage
+
+\subsection{Search and budget accounting}
+The model first attempts to answer from event descriptions and any retrieved speech. If it reports insufficient evidence, a localizer selects an unexplored event. The system retrieves the clip descriptions for that interval and tries again. If the model remains uncertain, a visual router decides whether to retrieve frames from the event. The system explores up to five events, retrieves up to eight new frames per event and retains the 16 most recent frames. If the search ends without a confident answer, the model must select an option as a fallback.
+
+\paragraph{Per-question frame budgets}
+FR scores each question and its options without access to the video or the correct answer. It assigns 16 frames to questions ranked most likely to benefit from additional visual detail. Among the remaining questions, those judged least sensitive to compression receive four frames and the rest receive eight. The fixed allocation assigns 104, 144 and 52 questions to the 4-, 8- and 16-frame tiers, respectively, averaging eight frames per question. The budget sets an upper bound and never forces a revisit. Without FR, the same event and memory limits apply.
+
+\paragraph{Distinct frames and image submissions}
+Let $F_{qt}$ denote the list of source timestamps submitted for question $q$ in model call $t$. We count distinct frames $U_q$ and total image submissions $S_q$ as
+\begin{equation}
+ U_q=\left|\bigcup_t \mathrm{set}(F_{qt})\right|, \qquad S_q=\sum_t |F_{qt}|.
+ \label{eq:counts}
+\end{equation}
+FR enforces $U_q\leq B_q$ for a budget $B_q$. For example, if the first call includes eight frames and the second resubmits them alongside eight new frames, then $U_q=16$ and $S_q=24$. We count timestamps separately for each question.
+
+\section{Experimental setup}
+\paragraph{Sample and controls}
+We evaluate three questions per video on 33 short, 33 medium and 34 long Video-MME videos. Ten long videos were used during development. We also report results for the remaining 90 videos, denoted by \emph{new}. We vary access to cached speech and the use of FR in a $2\times2$ design. All configurations share the questions, options, visual index, event limits and online model, Alibaba Cloud's \texttt{qwen3-vl-plus} in non-thinking mode. All model weights remain fixed.
+
+\paragraph{Implementation}
+The indexing environment used a 48\,GiB RTX 4090 vGPU, PyTorch 2.8 and vLLM 0.11. We captioned in BF16 with seed 42, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Clustering used seed 0. Speech decoding used FP16, beam size 5 and temperature zero. We also set the FR scorer's temperature to zero. The hosted QA model's sampling seed and backend hardware were unavailable.
+
+\paragraph{Paired execution}
+For each question and speech setting, the two FR conditions initially shared responses while both the model role and full request hash matched. After the first mismatch, they ran separately. We subsequently corrected FR to count distinct frames. We retained all 600 records without FR and the original FR rankings. Of the 600 trajectories with FR, 520 could be replayed in full and 80 required new calls after a shared prefix. We accessed labels only after recording predictions. Section~\ref{sec:cost} examines the earlier policy separately.
+
+\paragraph{Metrics and uncertainty}
+We score exact option matches, counting missing or malformed answers as incorrect. A visual revisit occurs when $S_q>0$. We also record fallbacks and image submissions. We draw 20,000 bootstrap samples of videos with replacement (NumPy seed 5051), keeping all three questions and four configurations together for each video. The resulting 95\% percentile intervals capture variation in the mix of videos conditional on the recorded decisions and predictions.
+\clearpage
+
+\section{Results and analysis}
+\begin{table}[h]
+\centering
+\caption{Video-MME results. \emph{New} excludes the 30 questions from development videos. Missing predictions count as incorrect.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{All 300}&\multicolumn{2}{c}{New 270}&\multicolumn{2}{c}{All 300}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Configuration & Correct & Acc. (\%) & Correct & Acc. (\%) & Missing & Fallbacks\\
+\midrule
+\mainrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Answer accuracy}
+ASR improved accuracy by 5.00 percentage points over Visual (95\% interval $[0.67,9.33]$, Table~\ref{tab:main}), correcting 27 answers and introducing 12 errors. With FR enabled, ASR corrected 28 answers and introduced 11 errors. Adding FR alone yielded two fewer correct answers. With ASR, FR corrected two answers and introduced two errors, leaving 208 correct in both conditions. The interval for this difference ($[-1.33,1.33]$ points) allows for a gain or a loss.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{contrasts.pdf}
+\caption{(A) Accuracy changes from adding ASR to Visual or FR to Visual + ASR, with paired 95\% bootstrap intervals over videos. (B) Total image submissions, including repeats.}
+\label{fig:effects}
+\end{figure}
+
+\paragraph{Results on new videos}
+On the 270 new questions, ASR yielded 23 gains and 12 losses, improving accuracy by 4.07 points ($[-0.37,8.52]$, Figure~\ref{fig:effects}A). In the full sample, net gains were 4 of 99 questions on short videos, 2 of 99 on medium videos and 9 of 102 on long videos. Excluding the ten long development videos leaves a gain of 5 on 72 long-video questions, too few to infer a duration effect.
+
+\begin{table}[h]
+\centering
+\caption{Adding ASR to Visual. Gains and losses track correctness. $\Delta$ images counts the net change in submissions.}
+\label{tab:changes}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Visual revisit & Questions & Gains & Losses & Unchanged & $\Delta$ images\\
+\midrule
+\transitions
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{When does the model revisit the video?}
+With ASR, 53 questions ceased to trigger revisits and five began to do so, reducing the total from 120 to 72 (Table~\ref{tab:changes}). The first group accounted for 1,685 of the 2,253 fewer image submissions. We observed six additional correct answers in this group and six among the 175 questions with no revisit in either condition. These observations cannot establish the effect of forcing the model to skip a revisit.
+\clearpage
+
+\subsection{Resource use under frame budgets}\label{sec:cost}
+With ASR enabled, the model revisited the video for exactly the same 72 questions with and without FR. For 19 of these questions, the model submitted a total of 332 fewer images under FR. For 12 others, it submitted 91 more. The remaining 269 questions saw no change. In aggregate, submissions fell from 1,197 to 956, a reduction of 20.13\% (Figure~\ref{fig:effects}B).
+
+\begin{table}[h]
+\centering
+\caption{Online resource use over 300 questions. We count unique timestamps within each question and classify subsequent submissions of the same timestamp as repeats. Calls, tokens and API minutes include replayed requests. We exclude offline indexing and FR scoring.}
+\label{tab:budget}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Configuration & Unique & Repeats & Submitted & Calls & Tokens (M) & API min\\
+\midrule
+\costrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Repeated submissions and token use}
+The reduction of 241 submissions comprised 99 fewer distinct frames and 142 fewer repeats (59\% of the reduction) (Table~\ref{tab:budget}). Over the full QA process, however, FR required 22 additional logical calls and token use rose from 6,030,576 to 6,124,577 (+1.56\%). Under the pricing schedule used in the experiment, estimated QA costs rose from CNY 7.82 to 7.99, excluding FR scoring, discounts and hardware rental. The reduction in image submissions thus yielded no token savings in this run.
+
+\paragraph{Sensitivity to the counting rule}
+Our earlier implementation counted each image submission against the budget. With ASR, it submitted 556 images and answered 208 questions correctly. Allowing previously seen frames to remain available after the budget was exhausted raised submissions to 956 with the same number of correct answers. Without ASR, submissions rose from 912 to 1,844 and correct answers fell from 192 to 191. Since the two implementations also differ in frame retention, this comparison cannot isolate the contribution of the counting rule.
+
+\subsection{Case studies}
+\paragraph{Resolving ambiguity through speech}
+In the opening example (615-1), the model selected \emph{designing} after reading the clip descriptions. With ASR, it selected \emph{reading email} at the event level, supported by the speaker's statement at 219.4 seconds. Neither trajectory included images. The public demo replays a separate DeepSeek Flash development run on the same question, in which submissions fell from 24 to zero. We exclude that run from Table~\ref{tab:budget}.
+
+\paragraph{Inferring time from a scoreboard}
+Question 447-3 asks how much time remained when a basketball team completed a comeback. Without ASR, the model submitted eight images and correctly chose 6.3 seconds. With ASR, it submitted no images and selected 4:44 at fallback. The visual model's rationale suggests that it inferred the time from adjacent scoreboard readings. Whether it observed the decisive moment remains unclear.
+
+\paragraph{Linking an attribute to a person}
+Question 266-3 asks about a young guitarist's hair color. With ASR, the model correctly chose \emph{golden} after eight image submissions. Under a four-frame budget, it made twelve submissions including repeats and selected \emph{black} at fallback. The model identified blond hair in its rationale but was unsure whether it belonged to the young guitarist. This case leaves open whether an additional frame would have resolved the ambiguity.
+\clearpage
+
+\section{Discussion and limitations}
+\paragraph{When is speech retrieval useful?}
+With ASR, the model answered 181 questions at the initial event level, up from 130, and resorted to a fallback on 25 questions, down from 65. These findings support searching available transcripts early in the QA process, particularly when multiple questions share the same video. Our evaluation starts from cached transcripts, leaving open whether the savings on a single query justify the cost of transcription. A limit on distinct frames may still be useful when access to new visual evidence is itself constrained.
+
+\paragraph{Confidence and evidential support}
+The model reports confidence as a binary flag. With ASR, the number of correct answers flagged as confident rose from 162 to 199, while confident errors also rose from 72 to 75. For 76 questions, none of the four configurations produced the correct answer. As the scoreboard example illustrates, even a correct answer may rely on indirect evidence. Annotating the decisive time span and modality for a sample of questions would allow separate evaluation of evidence retrieval, interpretation and consistency between the rationale and the selected answer.
+
+\paragraph{Scope of inference}
+We could not establish how the 100 videos were sampled from Video-MME. Our intervals describe sensitivity to the observed mix of videos within a single paired run. They exclude variation from ranking a new batch, changes to the hosted model and stochastic generation. All configurations use KTV, and the baseline without FR has no uniform eight-frame budget. To isolate the value of adaptive allocation, future work could compare a uniform eight-frame budget, randomly shuffled budgets and the allocation proposed by FR under identical retention rules across repeated runs.
+
+\paragraph{Data handling}
+Video and speech can reveal personal identities. The analysis package includes question IDs, predictions and usage counts. It omits raw media, full transcripts and model rationales. Access to the videos is subject to the terms of the \href{https://huggingface.co/datasets/lmms-eval/Video-MME}{dataset distribution} and the original sources. Redistributing clips requires checking the relevant permissions. Transcription errors may affect speakers unevenly, a risk we did not assess.
+
+\section{Conclusion}
+Speech retrieval changed which questions triggered visual search. Across 300 Video-MME questions, the model revisited the video for 48 fewer questions and answered 15 more correctly. With speech available, adaptive budgets reduced image submissions by 20.13\% without changing which questions triggered a revisit. Overall accuracy remained unchanged, while token use rose by 1.56\%. Evaluating the cost of iterative video QA therefore requires tracking both the frames retrieved and the resources consumed each time the model processes them.
+
+\paragraph{Reproducibility}
+Running \texttt{python analyze.py --figures} in the report directory regenerates the tables, intervals and figures from saved predictions and usage totals without calling the models. Project revision \texttt{6325f34} documents the inference adapters. The interactive notebook defaults to a different online client. Repeating the original inference run also requires the frozen caches and API access.
+
+\paragraph{Contribution} \teamwork
+
+\paragraph{Acknowledgments}
+We thank the CUHK-Shenzhen NLP teaching team and the authors and maintainers of the benchmarks, models and open-source methods used in this study.
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
